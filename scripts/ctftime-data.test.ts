@@ -16,8 +16,14 @@ const results=[
 test("Sudocrypt is recorded as a Syndication win without treating CTF points as rating points",()=>{
   const result=achievements2026Syndication.find(result=>result.href==="https://ctftime.org/event/3443");
   expect(result).toEqual({rating:"4,069 points",source:"CTFtime",title:"Sudocrypt v16.0",href:"https://ctftime.org/event/3443",team:"Syndication",dates:"27 Oct 2026 - 28 Oct 2026",scope:"International",organizer:"Exun Clan, DPS RK Puram",finish:"Finished 1st, earning ₹30,000."});
-  expect(achievements2026Syndication).toHaveLength(5);
+  expect(achievements2026Syndication).toHaveLength(6);
   expect(allAchievements).toContain(result!);
+});
+
+test("The Echo Threads is recorded as a Syndication first-place result",()=>{
+  const result=achievements2026Syndication.find(result=>result.title==="The Echo Threads CTF 2026")!;
+  expect(result).toEqual({rating:"",source:"Unstop",title:"The Echo Threads CTF 2026",href:"https://unstop.com/competitions/the-echo-threads-ctf-bnm-institute-of-technology-1638604",team:"Syndication",dates:"14 Feb 2026 - 15 Feb 2026",scope:"National",organizer:"HashVault, The Cybersecurity Club at BNMIT",finish:"Finished 1st in the 24-hour CTF."});
+  expect(allAchievements).toContain(result);
 });
 
 test("the 2026 Obscuri snapshot matches its checked CTFtime team rating",()=>{

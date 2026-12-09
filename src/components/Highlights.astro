@@ -1,7 +1,7 @@
 ---
 import { allAchievements } from "../data.ts";
 
-const podiumTitles = ["Sudocrypt v16.0", "Redfox CTF 2026", "picoMini", "HackZero", "cruXipher 2025"];
+const podiumTitles = ["Sudocrypt v16.0", "The Echo Threads CTF 2026", "Redfox CTF 2026", "picoMini", "HackZero", "cruXipher 2025"];
 const podiumMap = new Map(allAchievements.map((a) => [a.title, a]));
 const podiums = podiumTitles.map((t) => podiumMap.get(t)).filter((a) => a !== undefined);
 const rankOf = (finish: string) => {
@@ -46,9 +46,9 @@ const rankOf = (finish: string) => {
         </ul>
       </div>
 
-      <div class="md:col-span-2 lg:col-span-1 bg-raised-surface border border-line grid grid-cols-2">
-        {podiums.map((p, i) => (
-          <a href={p.href} target="_blank" rel="noopener noreferrer" class={`group/cell p-5 sm:p-6 flex flex-col gap-2 transition-all duration-150 hover:bg-surface ${i === 0 ? "col-span-2" : ""} ${i % 2 === 1 ? "border-r border-line" : ""} ${i < podiums.length - 2 ? "border-b border-line" : ""}`}>
+      <div class="md:col-span-2 lg:col-span-1 bg-line border border-line grid grid-cols-2 auto-rows-fr gap-px">
+        {podiums.map((p) => (
+          <a href={p.href} target="_blank" rel="noopener noreferrer" class="group/cell bg-raised-surface p-5 sm:p-6 flex flex-col gap-2 transition-all duration-150 hover:bg-surface">
             <span class="font-anton text-[32px] leading-none text-text group-hover/cell:text-accent transition-colors duration-150" aria-hidden="true">{rankOf(p.finish)}</span>
             <h3 class="font-dm trim-caps font-bold text-[15px] sm:text-[16px] leading-tight text-text min-w-0 break-words">{p.title}</h3>
             <p class="font-outfit text-[14px] leading-[1.5] text-muted-text tracking-[-0.003em]">{p.finish.replace(/\.$/, "")}</p>

@@ -254,6 +254,17 @@ export const achievements2026Syndication: Achievement[] = [
     finish: "Finished 1st, earning ₹30,000.",
   },
   {
+    rating: "",
+    source: "Unstop",
+    title: "The Echo Threads CTF 2026",
+    href: "https://unstop.com/competitions/the-echo-threads-ctf-bnm-institute-of-technology-1638604",
+    team: "Syndication",
+    dates: "14 Feb 2026 - 15 Feb 2026",
+    scope: "National",
+    organizer: "HashVault, The Cybersecurity Club at BNMIT",
+    finish: "Finished 1st in the 24-hour CTF.",
+  },
+  {
     rating: "HackZero",
     source: "",
     title: "HackZero",
