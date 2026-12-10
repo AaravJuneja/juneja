@@ -4,25 +4,22 @@ import { allAchievements } from "../data.ts";
 const podiumTitles = ["Sudocrypt v16.0", "The Echo Threads CTF 2026", "Redfox CTF 2026", "picoMini", "HackZero", "cruXipher 2025"];
 const podiumMap = new Map(allAchievements.map((a) => [a.title, a]));
 const podiums = podiumTitles.map((t) => podiumMap.get(t)).filter((a) => a !== undefined);
-const rankOf = (finish: string) => {
-  const m = finish.match(/(\d+)(st|nd|rd|th)/);
-  return m ? `${m[1]}${m[2]}`.toUpperCase() : "";
-};
+const rankOf = (finish: string) => finish.match(/\d+(?:st|nd|rd|th)/)?.[0] ?? "";
 ---
 
 <section id="highlights" data-reveal class="w-full">
-  <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-12 py-16 sm:py-20">
-    <div class="max-w-[820px] flex flex-col gap-4 mb-11">
+  <div class="w-full max-w-[1280px] mx-auto px-4 sm:px-10 lg:px-12">
+    <div class="flex flex-col gap-3">
       <p class="font-dm trim-caps text-[12px] tracking-[0.08em] uppercase text-accent">Achievements</p>
       <h1 class="font-dm trim-caps font-bold text-[clamp(26px,4vw,34px)] leading-tight text-text uppercase">Proof of work</h1>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="md:col-span-2 lg:col-span-2 bg-raised-surface border border-accent p-5 sm:p-6 flex flex-col gap-4">
-        <p class="font-outfit text-[13px] text-muted-text">Team project</p>
-        <h3 class="font-dm trim-caps font-bold text-[20px] sm:text-[22px] leading-tight text-text">FROM SCRAP TO SOLAR</h3>
-        <p class="font-outfit text-[16px] leading-[1.55] text-muted-text tracking-[-0.003em]">We rebuilt a discarded TV dish into a solar cooker with a motion sensor to keep birds away</p>
-        <ul class="flex flex-col gap-2 border-t border-accent/35 pt-4 list-none m-0 p-0">
+    <div class="grid gap-4 min-[900px]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <section class="bg-raised-surface border border-line border-t-2 border-t-accent p-5 sm:p-6">
+        <p class="mb-2 text-sm text-accent-soft">Team project</p>
+        <h2 class="font-semibold text-[clamp(22px,2.5vw,28px)] leading-tight text-text">From scrap to solar</h2>
+        <p class="mt-2 max-w-[54ch] leading-relaxed text-muted-text">We rebuilt a discarded TV dish into a solar cooker with a motion sensor to keep birds away</p>
+        <ul class="mt-4 flex flex-col gap-2 border-t border-line pt-4 list-none">
           <li class="font-outfit text-[16px] leading-[1.5] tracking-[-0.003em] flex gap-2.5">
             <span class="text-accent" aria-hidden="true">+</span>
             <a href="https://www.sristi.org/storage/app/public/editor-images/Ignite-book-2022.pdf" target="_blank" rel="noopener noreferrer" class="text-text hover:text-accent transition-colors">ignited mind 2022, national winner</a>
@@ -44,38 +41,50 @@ const rankOf = (finish: string) => {
             <a href="https://www.linkedin.com/in/aaravjuneja" target="_blank" rel="noopener noreferrer" class="text-text hover:text-accent transition-colors">recognized as a national awardee by Dr. Amita Chauhan, chairperson of Amity International Schools, 2024</a>
           </li>
         </ul>
-      </div>
+      </section>
 
-      <div class="md:col-span-2 lg:col-span-1 bg-line border border-line grid grid-cols-2 auto-rows-fr gap-px">
-        {podiums.map((p) => (
-          <a href={p.href} target="_blank" rel="noopener noreferrer" class="group/cell bg-raised-surface p-5 sm:p-6 flex flex-col gap-2 transition-all duration-150 hover:bg-surface">
-            <span class="font-anton text-[32px] leading-none text-text group-hover/cell:text-accent transition-colors duration-150" aria-hidden="true">{rankOf(p.finish)}</span>
-            <h3 class="font-dm trim-caps font-bold text-[15px] sm:text-[16px] leading-tight text-text min-w-0 break-words">{p.title}</h3>
-            <p class="font-outfit text-[14px] leading-[1.5] text-muted-text tracking-[-0.003em]">{p.finish.replace(/\.$/, "")}</p>
-          </a>
-        ))}
-      </div>
-
-      <div class="md:col-span-2 lg:col-span-3 flex flex-col md:flex-row gap-4">
-      <div class="bg-raised-surface border border-line p-5 sm:p-6 flex flex-col gap-3 hover:border-accent/30 hover:-translate-y-0.5 transition-all duration-150 flex-1">
-        <h3 class="font-dm trim-caps font-bold text-[17px] sm:text-[18px] leading-tight text-text">NMTC FINALIST</h3>
-        <p class="font-dm trim-caps text-[12px] tracking-[0.08em] uppercase text-muted-text">JUNIOR · BHASKARA · 2024</p>
-        <p class="font-outfit text-[16px] leading-[1.55] text-muted-text tracking-[-0.003em]">Qualified for the final round, finishing in the top 10% of 56,595 participants</p>
-      </div>
-
-      <div class="bg-raised-surface border border-line p-5 sm:p-6 flex flex-col gap-3 hover:border-accent/30 hover:-translate-y-0.5 transition-all duration-150 flex-1">
-        <h3 class="font-dm trim-caps font-bold text-[17px] sm:text-[18px] leading-tight text-text">DELHI TECH CIRCUIT PODIUMS</h3>
-        <p class="font-dm trim-caps text-[12px] tracking-[0.08em] uppercase text-muted-text">2024 TO 2026</p>
-        <p class="font-outfit text-[16px] leading-[1.55] text-muted-text tracking-[-0.003em]">hardware, robotics, ai/ml, ctf and cryptic hunt podiums across the delhi ncr circuit</p>
-      </div>
-      </div>
-
-      <a href="/journey" class="group md:col-span-2 lg:col-span-3 bg-transparent border border-dashed border-line p-5 sm:p-6 flex items-center justify-between gap-4 hover:border-accent/50 transition-colors duration-150">
-        <div class="flex flex-col gap-1.5">
-          <span class="font-dm trim-caps font-bold text-[17px] sm:text-[18px] text-text uppercase">THE FULL CTF JOURNEY</span>
+      <section class="flex flex-col border border-line bg-surface">
+        <h2 class="border-b border-line px-4 py-3 text-lg font-semibold text-text sm:px-5">CTF podiums</h2>
+        <div class="podium-grid grid flex-1 grid-cols-2 auto-rows-fr gap-px bg-line">
+          {podiums.map((p) => {
+            const rank = rankOf(p.finish);
+            return (
+              <a href={p.href} target="_blank" rel="noopener noreferrer" class="group/cell min-w-0 bg-surface p-3.5 flex flex-col gap-2 hover:bg-raised-surface focus-visible:bg-raised-surface sm:flex-row sm:items-center sm:gap-3 sm:p-4 xl:p-5">
+                <span class:list={["shrink-0 text-2xl font-semibold leading-none tabular-nums sm:w-12 sm:text-[26px]", rank === "1st" ? "text-accent-soft" : "text-muted-text"]} aria-hidden="true">{rank}</span>
+                <div class="min-w-0">
+                  <h3 class="text-[15px] leading-snug font-semibold text-text wrap-break-word group-hover/cell:underline group-focus-visible/cell:underline underline-offset-4 sm:text-base">{p.title}</h3>
+                  <p class="mt-1 text-sm leading-snug text-muted-text">{p.finish.replace(/\.$/, "")}</p>
+                </div>
+              </a>
+            );
+          })}
         </div>
-        <img src="/images/arrow-up-right.svg" alt="" width="18" height="18" class="w-[18px] h-[18px] opacity-60 group-hover:opacity-100 theme-icon group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150" loading="lazy" decoding="async" />
-      </a>
+      </section>
     </div>
+
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <section class="border border-line bg-surface p-5 leading-relaxed">
+        <h2 class="text-lg font-semibold leading-tight text-text">NMTC finalist</h2>
+        <p class="mt-1 text-[13px] text-muted-text">Junior · Bhaskara · 2024</p>
+        <p class="mt-2 text-muted-text">Qualified for the final round, finishing in the top 10% of 56,595 participants</p>
+      </section>
+
+      <section class="border border-line bg-surface p-5 leading-relaxed">
+        <h2 class="text-lg font-semibold leading-tight text-text">Delhi tech circuit podiums</h2>
+        <p class="mt-1 text-[13px] text-muted-text">2024 to 2026</p>
+        <p class="mt-2 text-muted-text">hardware, robotics, ai/ml, ctf and cryptic hunt podiums across the delhi ncr circuit</p>
+      </section>
+    </div>
+
+    <a href="/journey" class="group mt-4 flex items-center justify-between gap-4 border border-line px-5 py-4 hover:border-accent/50">
+      <span class="text-lg font-semibold text-text group-hover:underline underline-offset-4">The full CTF journey</span>
+      <img src="/images/arrow-up-right.svg" alt="" width="18" height="18" class="shrink-0 opacity-80 group-hover:opacity-100 theme-icon" loading="lazy" decoding="async" />
+    </a>
   </div>
 </section>
+
+<style>
+  .podium-grid a:focus-visible {
+    outline-offset: -2px;
+  }
+</style>
