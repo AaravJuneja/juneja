@@ -9,34 +9,32 @@ test("the compact toolbar keeps labeled icon controls and persistent state indic
   const menu=template.split('<nav class="train-menu"')[1]?.split("</nav>")[0]??"";
   expect(menu.match(/train-icon-button/g)).toHaveLength(3);
   expect(menu.match(/<svg /g)).toHaveLength(4);
-  for(const label of ["Graphics: Low. Switch to High","Sound","Simulation","Keyboard controls"])expect(menu).toContain(`aria-label="${label}"`);
+  for(const label of ["Sound on","Simulation","Keyboard controls"])expect(menu).toContain(`title="${label}"`);
   expect(menu).toContain(">Graphics: Low</button>");
   expect(menu).toContain(">Catalog</button>");
   expect(template).not.toContain("soundButton.textContent");
   expect(template).toContain("graphicsButton.textContent=label");
-  expect(template).toContain('soundButton.setAttribute("aria-pressed",String(on))');
+  expect(template).toContain('soundButton.dataset.pressed=String(on)');
   expect(template).toContain('.train-menu .train-icon-button[hidden] { display:none; }');
 });
 
 test("lamp and playback actions use labeled icons without overwriting their SVGs",()=>{
   const lamps=dialog("lamp-panel"),radio=dialog("radio-panel");
-  expect(lamps).toContain('data-train-lamp-on type="button" aria-label="Light" aria-pressed="true"');
+  expect(lamps).toContain('data-train-lamp-on type="button" data-pressed="true"');
   expect(lamps).not.toContain("Light on</label>");
-  expect(template).toContain('lampOn.getAttribute("aria-pressed")==="true"');
+  expect(template).toContain('lampOn.dataset.pressed==="true"');
   expect(template).toContain('lampOn.addEventListener("click"');
-  expect(radio).toContain('data-train-radio-play data-playing="false" aria-label="Play"');
-  expect(radio).toContain('data-train-radio-next aria-label="Next track"');
+  expect(radio).toContain('data-train-radio-play data-playing="false" title="Play"');
+  expect(radio).not.toContain('data-train-radio-next');
   expect(template).toContain('radioPlay.dataset.playing=String(playing)');
   expect(template).not.toContain("radioPlay.textContent");
   expect(radio.split('<div class="radio-transport">')[1]?.split('</div>')[0]).toContain("data-train-radio-volume");
 });
 
-test("the travel case shows every interest without an accordion",()=>{
+test("the empty travel case keeps the placeholder and model credits",()=>{
   const travelCase=dialog("travel-case");
-  expect(travelCase).toContain('<ul class="train-interests">');
-  expect(travelCase).toContain("interest.description");
-  expect(travelCase).not.toContain("<details");
-  expect(travelCase).toContain('href="/team">Team</a>');
+  expect(travelCase).toContain("Whoops, I don’t have anything to put here (for now).");
+  expect(travelCase).not.toContain("interest.description");
   expect(travelCase).toContain('<footer class="train-footer">');
 });
 
@@ -50,12 +48,13 @@ test("notebooks show useful project metadata rather than sync implementation det
   expect(notebooks).toContain("All repositories on GitHub");
 });
 
-test("radio controls distinguish playlist playback from live broadcasts",()=>{
-  expect(template).toContain("radioNext.hidden=live");
-  expect(template).not.toContain('radioPlay.setAttribute("aria-pressed"');
-  expect(template).toContain('live?"Live":"Playing"');
-  expect(template).toContain('live?"Off":"Paused"');
-  expect(template).toContain('if(statusElement.textContent!==status)statusElement.textContent=status');
+test("radio controls show a single broadcast selector and its playback state",()=>{
+  const radio=dialog("radio-panel");
+  expect(radio.match(/<select\b/g)).toHaveLength(1);
+  expect(radio).not.toContain("playlist");
+  expect(template).toContain('state.volume===0?"Muted":"Live"');
+  expect(radio).toContain('data-train-radio-status>Off');
+  expect(template).toContain('if(radioStatus.textContent!==status)radioStatus.textContent=status');
   expect(template).not.toContain("data-train-radio-info");
   expect(template).not.toContain("Best with headphones");
   expect(dialog("radio-panel")).toContain("data-train-radio-spatial-unavailable hidden");
@@ -104,7 +103,7 @@ test("quick controls are non-interactive main-screen hints",()=>{
 });
 
 test("touch screens have a dedicated jump button without changing keyboard controls",()=>{
-  expect(template).toContain('data-train-jump type="button" aria-label="Jump. Tap again in the air to double jump"');
+  expect(template).toContain('data-train-jump type="button" title="Jump"');
   expect(template).toContain('@media (any-pointer:coarse)');
   expect(template).toContain('.train-jump { display:none; }');
   expect(template).toContain('jumpButton.addEventListener("pointerdown"');
@@ -118,14 +117,13 @@ test("simulation controls expose a continuous world speed slider and hitboxes",(
   const panel=dialog("simulation-panel");
   expect(template).toContain('data-train-simulation type="button"');
   expect(panel).toContain("World speed");expect(panel).toContain("Show hitboxes");
-  expect(panel).toContain('data-train-world-speed type="range" min="0.25" max="3" step="any" value="1" aria-valuetext="1×"');
-  expect(panel).toContain('data-train-world-speed-value aria-hidden="true">1×');
+  expect(panel).toContain('data-train-world-speed type="range" min="0.25" max="3" step="any" value="1"');
+  expect(panel).toContain('data-train-world-speed-value>1×');
   expect(panel).toContain("Speed up or slow down the train, movement, jumps and stamina");
   expect(panel).not.toContain("Music stays at normal speed");
   expect(template).toContain('worldSpeed.addEventListener("input",syncWorldSpeed');
   expect(template).toContain('const label=`${Number(value.toFixed(2))}×`');
   expect(template).toContain('worldSpeedValue.textContent=label');
-  expect(template).toContain('worldSpeed.setAttribute("aria-valuetext",label)');
   expect(template).toContain('session?.setWorldSpeed(value)');
   expect(template).toContain('hitboxes.addEventListener("change",()=>session?.setHitboxes(hitboxes.checked)');
   expect(scene).toContain("if(value&&!hitboxes)hitboxes=createTrainHitboxes");
@@ -141,8 +139,7 @@ test("catalog activation uses a normal click without hidden input or network che
 
 test("graphics start low and can be switched without adding gameplay controls",()=>{
   expect(template).toContain('data-train-graphics type="button"');
-  expect(template).toContain('aria-label="Graphics: Low. Switch to High"');
-  expect(template).toContain('aria-pressed="false" disabled');
+  expect(template).toContain('disabled>Graphics: Low</button>');
   expect(scene).toContain('initialQuality:TrainGraphicsQuality="low"');
   expect(template).toContain("}, graphicsQuality);");
   expect(template).toMatch(/const stop = \(\) => \{[^}]*graphicsButton\.disabled=true;/);
@@ -158,17 +155,9 @@ test("the train fallback reports the underlying error",()=>{
   expect(scene).toContain('actions.failed(new Error("WebGL context was lost"))');
 });
 
-test("carriage objects have a visually hidden button list that shares the interaction path and shows on keyboard focus",()=>{
-  const list=template.split("<ul ")[1]?.split("</ul>")[0]??"";
-  expect(list).toStartWith('class="sr-only train-objects" aria-label="Carriage objects" data-train-objects>');
-  expect(template).toMatch(/\.train-objects:focus-within \{[^}]*position:absolute;[^}]*width:auto;[^}]*clip:auto;/);
-  for(const [object,label] of [["case","Travel case"],["notebooks","Notebooks"],["radio","Radio"],["cord","Light cord"],["lamps","Lamps"],["desk","Writing desk"],["luggage","Luggage racks"],["door","Front door"],["avatar","Torch catalog"]])expect(list).toContain(`["${object}","${label}",`);
-  expect(list).not.toContain('["windows",');
+test("carriage objects are reached through the scene controls",()=>{
+  expect(template).not.toContain('data-train-objects');
   expect(template).not.toContain('object==="windows"');
-  expect(list).toContain('<button type="button" data-train-object={object}');
-  expect(template.match(/data-train-object=/g)).toHaveLength(1);
-  expect(template).not.toMatch(/\.sr-only\s*\{/);
-  expect(template).toContain("if(button?.dataset.trainObject)activate(button.dataset.trainObject);");
   for(const object of ["case","cord","radio","notebooks","lamps","desk","luggage","door","avatar"])expect(template).toContain(`object==="${object}"`);
   expect(template).not.toContain("data-train-action");
   expect(scene).not.toMatch(/"Key[IRLPTF]"/);

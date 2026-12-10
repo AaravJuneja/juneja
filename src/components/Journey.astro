@@ -39,10 +39,10 @@ const chapters = [
 
     <div class="flex flex-col sm:flex-row sm:items-center gap-3 bg-surface border border-dashed border-accent px-4 py-4 mb-8">
       <div class="flex items-center gap-3.5 flex-1">
-        <img src="/images/medal.svg" alt="" width="20" height="20" class="w-5 h-5 theme-icon" loading="lazy" decoding="async" />
+        <span class="theme-icon theme-icon-medal size-5 text-accent"></span>
         <label for="journey-search" class="font-dm trim-caps text-[11px] tracking-[0.08em] uppercase text-muted-text">Filter</label>
       </div>
-      <input id="journey-search" type="search" placeholder="FILTER EVENTS" autocomplete="off" spellcheck="false" aria-label="Filter events" class="w-full sm:w-[240px] bg-raised-surface border border-line px-3 py-2.5 font-dm trim-caps text-[11px] tracking-[0.08em] uppercase text-text placeholder:text-muted-text focus:border-accent" />
+      <input id="journey-search" type="search" placeholder="FILTER EVENTS" autocomplete="off" spellcheck="false" class="w-full sm:w-[240px] bg-raised-surface border border-control-line px-3 py-2.5 font-dm trim-caps text-[11px] tracking-[0.08em] uppercase text-text placeholder:text-muted-text focus:border-accent" />
       <button id="journey-clear" type="button" class="hidden min-h-[44px] px-3 py-2 font-outfit text-sm text-muted-text underline underline-offset-4 hover:text-text">Clear filter</button>
     </div>
 
@@ -69,7 +69,7 @@ const chapters = [
                   <span class="inline-flex items-center bg-accent/10 border border-accent/20 px-2.5 py-1 font-dm trim-caps text-[12px] tracking-[0.08em] uppercase text-accent">{ch.team}</span>
                 </div>
                 <p class="font-outfit text-[15px] sm:text-[16px] leading-[1.55] text-muted-text tracking-[-0.003em]">{ch.copy}</p>
-                <span class="absolute right-4 top-1/2 -translate-y-1/2 font-dm trim-caps text-muted-text text-lg leading-none select-none group-open/details:rotate-180 transition-transform duration-200" aria-hidden="true">⌄</span>
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 font-dm trim-caps text-muted-text text-lg leading-none select-none group-open/details:rotate-180 transition-transform duration-200">⌄</span>
               </div>
             </div>
           </summary>
@@ -87,7 +87,7 @@ const chapters = [
                   </div>
                   <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span class="font-outfit font-medium text-[14px] text-muted-text tracking-[-0.003em]">{a.dates}</span>
-                    <span aria-hidden="true" class="font-outfit text-accent text-[18px] select-none leading-none">·</span>
+                    <span class="font-outfit text-accent text-[18px] select-none leading-none">·</span>
                     <span class="font-outfit font-medium text-[14px] text-muted-text tracking-[-0.003em]">{a.scope}</span>
                   </div>
                   <p class="font-outfit font-medium text-[14px] text-muted-text tracking-[-0.003em]">{a.organizer}</p>
@@ -100,7 +100,7 @@ const chapters = [
       ))}
     </div>
 
-    <div id="journey-empty" class="hidden border border-dashed border-line px-4 py-10 mt-10 text-center font-outfit text-sm text-muted-text" role="status">No events match. Clear the filter to see all of them</div>
+    <div id="journey-empty" class="hidden border border-dashed border-line px-4 py-10 mt-10 text-center font-outfit text-sm text-muted-text">No events match. Clear the filter to see all of them</div>
   </div>
 </section>
 

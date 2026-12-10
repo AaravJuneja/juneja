@@ -28,22 +28,15 @@ test("radio volume is clamped and music note motion wraps without invalid values
   expect(radioNotePhase(2200,0)).toBe(radioNotePhase(0,0));
 });
 
-test("the radio panel shares commands with the persistent player and exposes accessible controls",()=>{
+test("the carriage owns the only music element and tears it down on navigation",()=>{
   const view=readFileSync(new URL("../src/components/TrainCarriage.astro",import.meta.url),"utf8");
   expect(view).toContain('id="radio-panel"');
-  expect(view).toContain('aria-label="Radio volume"');
-  expect(view).toContain('new CustomEvent("music:command",{detail})');
-  expect(view).toContain('window.addEventListener("music:state"');
+  expect(view).toContain('data-train-radio-volume type="range"');
   expect(view).toContain('openDialog(radioDialog)');
-  const player=readFileSync(new URL("../src/components/react/SpotifyPlayer.tsx",import.meta.url),"utf8");
-  expect(player).toContain('<audio ref={liveRef} crossOrigin="anonymous" preload="none"');
-  expect(player).toContain('live.removeAttribute("src");live.load();');
-  expect(player).toContain('gain*volumeRef.current');
-  expect(player).toContain('live.getAttribute("src")!==station.url||live.error');
-  expect(player).not.toContain('addEventListener("stalled",waiting)');
-  expect(player).toContain('generation!==playlistGeneration.current');
-  expect(player).not.toContain('aria-label="Music source"');
-  expect(player).toContain('document.addEventListener("astro:after-swap",leaveCarriage)');
+  expect(view).toContain('<audio data-train-radio-audio crossorigin="anonymous" preload="none"');
+  expect(view).toContain('document.addEventListener("astro:before-swap", () => { stop(); events.abort(); }');
+  const layout=readFileSync(new URL("../src/layouts/Layout.astro",import.meta.url),"utf8");
+  expect(layout).not.toContain('persistent-player');
   expect(view).not.toContain("radio-indicator");
   expect(view).toContain('.train-dialog:focus,.train-panel h2:focus { outline:none; }');
   expect(view).toContain(':global(canvas:focus) { outline:none; }');

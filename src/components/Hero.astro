@@ -14,12 +14,12 @@ import nightImg from "../assets/night.jpg";
     </div>
 
     <div id="player-card" class="order-2 w-full max-w-[340px] mx-auto lg:mx-0 lg:w-[340px] lg:shrink-0 min-w-0">
-      <div id="night-mirror" class="relative w-full overflow-hidden outline-none focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2" role="button" tabindex="0" aria-label="Crescent moon portrait">
+      <div id="night-mirror" class="relative w-full overflow-hidden outline-none focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2" tabindex="0">
         <Image src={nightImg} alt="Pixel art of a crescent moon over a mountain range" width={340} height={340} densities={[1, 2]} sizes="(min-width: 1024px) clamp(340px, 25vw, 460px), 340px" class="w-full h-auto object-cover" loading="eager" decoding="async" fetchpriority="high" />
-        <div id="night-refl" aria-hidden="true" class="absolute left-0 top-0 w-[19px] h-[19px] opacity-0 pointer-events-none will-change-transform">
+        <div id="night-refl" class="absolute left-0 top-0 w-[19px] h-[19px] opacity-0 pointer-events-none will-change-transform">
           <img src="/cursors/cursor-pixel.svg" alt="" width="19" height="19" class="w-full h-full" style="transform:scaleX(-1)" loading="lazy" decoding="async" />
         </div>
-        <svg id="night-cracks" aria-hidden="true" viewBox="0 0 320 320" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+        <svg id="night-cracks" viewBox="0 0 320 320" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
           <g id="night-crack-1" style="opacity:0" stroke="#a99eb0" stroke-width="1.5" fill="none">
             <path d="M160 0 L150 75 L165 150 L140 225 L155 320" />
             <path d="M150 75 L110 110 M165 150 L210 175" />
@@ -30,12 +30,12 @@ import nightImg from "../assets/night.jpg";
             <path d="M260 320 L230 235 L245 150 L220 60" />
             <path d="M230 235 L180 260" />
           </g>
-          <g id="night-crack-3" style="opacity:0;stroke:var(--color-accent-soft)" stroke-width="2" fill="none">
+          <g id="night-crack-3" style="opacity:0" stroke="#dfc5ef" stroke-width="2" fill="none">
             <path d="M0 160 L80 155 L160 168 L240 160 L320 165" />
             <path d="M160 168 L160 250 M80 155 L70 100" />
           </g>
         </svg>
-        <div id="night-dim" class="absolute inset-0 bg-background/40 pointer-events-none" style="display:none"></div>
+        <div id="night-dim" class="absolute inset-0 bg-black/40 pointer-events-none" style="display:none"></div>
       </div>
     </div>
   </div>
@@ -56,11 +56,7 @@ import nightImg from "../assets/night.jpg";
   ];
   const BREAK_AT = 20000;
   const STAGES = [7000, 13000, 17000];
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const getCookie = (n: string) => (document.cookie.match(new RegExp("(?:^|;)\\s*" + n + "=([^;]*)")) || [])[1] || undefined;
-  const setCookie = (n: string, v: string) => { try { document.cookie = n + "=" + v + "; max-age=31536000; path=/; SameSite=Lax"; } catch {} };
-  const storedCracked = getCookie("mirror") === "cracked" || getCookie("portrait") === "claimed";
-  let broken = storedCracked;
+  let broken = document.documentElement.hasAttribute("data-portrait");
   let hovering = false;
   let holdStart: number | null = null;
   let keyHeld = false;
@@ -88,42 +84,20 @@ import nightImg from "../assets/night.jpg";
   };
   const loadHotel = () => { hotelImg(); };
   if (broken) {
+    loadHotel();
     showCracks(3);
     if (dim) dim.style.display = "block";
   }
-  if (getCookie("portrait") === "claimed") loadHotel();
-  const syncMirror=()=>{
-    const cracked=getCookie("mirror")==="cracked"||getCookie("portrait")==="claimed";
-    if(cracked===broken)return;
-    broken=cracked;charge=prev=0;hovering=false;holdStart=null;keyHeld=false;
-    mirror.classList.remove("mirror-flicker","mirror-shatter");
-    showCracks(cracked?3:0);
-    if(dim)dim.style.display=cracked?"block":"none";
-    if(refl)refl.style.opacity="0";
-    seenPointer=false;
-    if(raf!==null) {cancelAnimationFrame(raf);raf=null;}
-  };
-  window.addEventListener("portrait:claimed",syncMirror,{signal:events.signal});
-  window.addEventListener("portrait:cleared",syncMirror,{signal:events.signal});
-  window.addEventListener("focus",syncMirror,{signal:events.signal});
-  window.addEventListener("pageshow",syncMirror,{signal:events.signal});
-  document.addEventListener("visibilitychange",syncMirror,{signal:events.signal});
-  try {window.cookieStore?.addEventListener("change",syncMirror,{signal:events.signal});} catch {}
   const claim = () => {
     if (broken) return;
     broken = true;
-    setCookie("mirror", "cracked");
-    setCookie("portrait", "claimed");
     document.documentElement.setAttribute("data-portrait", "");
     loadHotel();
     showCracks(3);
     if (dim) dim.style.display = "block";
     if (refl) refl.style.opacity = "0";
-    if (!reduced && mirror) {
-      mirror.classList.remove("mirror-flicker","mirror-shatter");
-      void mirror.offsetWidth;
-      mirror.classList.add("mirror-shatter");
-    }
+    mirror.classList.remove("mirror-flicker","mirror-shatter");
+    mirror.classList.add("mirror-shatter");
     const hotelEl = hotelImg();
     const loaderEl = document.querySelector(".loader");
     let loaderDeadline = 0;
@@ -154,7 +128,7 @@ import nightImg from "../assets/night.jpg";
       showCracks(ms > STAGES[2] ? 3 : ms > STAGES[1] ? 2 : ms > STAGES[0] ? 1 : 0);
       if (ms > STAGES[2]) {
         loadHotel();
-        if (mirror) mirror.classList.toggle("mirror-flicker", !reduced);
+        mirror.classList.add("mirror-flicker");
       }
       if (ms >= BREAK_AT) claim();
     }

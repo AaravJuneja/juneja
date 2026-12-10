@@ -18,10 +18,10 @@ import {ctftime2026Obscuri} from "../data.ts";
       <div class="flex-1 flex flex-col gap-3.5 order-2 lg:order-1">
         <p class="font-dm trim-caps text-[12px] tracking-[0.08em] uppercase text-muted-text">Flip a label for its CTFtime link</p>
         <div class="mbox theme">
-          <div class="label ticket" data-flip tabindex="0" role="button" aria-expanded="false" aria-label="Syndication team label, activate to flip">
-            <div class="inner" style="--paper:#1d1428;--ink:#f7f2fa;--second:#a869db">
+          <div class="label ticket" data-flip tabindex="0">
+            <div class="inner">
               <div class="face front">
-                <svg class="m" style="--mw:64px" viewBox="0 0 120 90" aria-hidden="true">
+                <svg class="m" style="--mw:64px" viewBox="0 0 120 90">
                   <path d="M10 60h100l-16 20H26z" fill="currentColor" />
                   <path d="M62 8v50h40z" fill="currentColor" />
                   <path d="M56 22v36H26z" fill="var(--second,#e7b63a)" />
@@ -39,11 +39,11 @@ import {ctftime2026Obscuri} from "../data.ts";
         </div>
 
         <div class="mbox theme">
-          <div class="label tin" data-flip tabindex="0" role="button" aria-expanded="false" aria-label="0bscuri7y team label, activate to flip">
-            <div class="inner" style="--paper:#1d1428;--ink:#f7f2fa;--second:#a869db">
+          <div class="label tin" data-flip tabindex="0">
+            <div class="inner">
               <div class="face front">
                 <i class="screw a"></i><i class="screw b"></i><i class="screw c"></i><i class="screw d"></i>
-                <svg class="m" style="--mw:64px" viewBox="0 0 100 100" aria-hidden="true">
+                <svg class="m" style="--mw:64px" viewBox="0 0 100 100">
                   <circle cx="24" cy="28" r="13" fill="currentColor" /><circle cx="76" cy="28" r="13" fill="currentColor" />
                   <circle cx="50" cy="54" r="34" fill="currentColor" />
                   <circle cx="38" cy="48" r="5" fill="var(--paper,#fff)" /><circle cx="62" cy="48" r="5" fill="var(--paper,#fff)" />
@@ -91,22 +91,9 @@ import {ctftime2026Obscuri} from "../data.ts";
     const card = el as HTMLElement;
     if (card.dataset.flipBound) return;
     card.dataset.flipBound = "1";
-    const back = card.querySelector(".back") as HTMLElement | null;
-    const front = card.querySelector(".front") as HTMLElement | null;
-    const syncBack = () => {
-      const on = card.classList.contains("flip");
-      card.setAttribute("aria-expanded", String(on));
-      if (back) {
-        back.setAttribute("aria-hidden", String(!on));
-        if ("inert" in back) (back as HTMLElement & { inert: boolean }).inert = !on;
-      }
-      if (front && "inert" in front) (front as HTMLElement & { inert: boolean }).inert = on;
-    };
-    syncBack();
     const toggle = (e: Event) => {
       if ((e.target as HTMLElement).closest("a")) return;
       card.classList.toggle("flip");
-      syncBack();
     };
     card.addEventListener("click", toggle);
     card.addEventListener("keydown", (e) => {
@@ -115,17 +102,15 @@ import {ctftime2026Obscuri} from "../data.ts";
       if (ke.key !== "Enter" && ke.key !== " ") return;
       ke.preventDefault();
       card.classList.toggle("flip");
-      syncBack();
     });
   });
   const nums = Array.from(document.querySelectorAll("[data-count]"));
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const expo = (p: number) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
   const run = (el: Element, delay: number) => {
     const target = parseFloat(el.getAttribute("data-count") || "0");
     const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
     const prefix = el.getAttribute("data-prefix") || "";
-    if (reduced || !isFinite(target)) return;
+    if (!isFinite(target)) return;
     const dur = 1600;
     let start = 0;
     const step = (t: number) => {

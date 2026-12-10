@@ -33,8 +33,6 @@ export interface TrainActions {
   avatarStatus?: (message:string)=>void;
 }
 
-const CANVAS_LABEL="Interactive train carriage. Drag to look, WASD to walk, Control to sprint, Shift to toggle shift lock, C to crawl or stand, V to switch perspective, O to switch free orbit and character aim, M for the catalog, Q to toggle the torch, arrows to turn, Space to double jump, E to interact with the object ahead. Click objects directly to use them. On touch screens, drag with two fingers to walk, drag farther to sprint, and use the Jump button or double tap empty space to jump. Tap Jump again in the air to double jump. Home returns to your seat, Escape releases controls";
-const CANVAS_SHORTCUTS="W A S D Control Shift C V O M Q ArrowLeft ArrowRight ArrowUp ArrowDown Space E Home Escape";
 const MOVEMENT_KEYS=["KeyW","KeyA","KeyS","KeyD","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","ControlLeft","ControlRight","Space"];
 const CONTROL_KEYS=["ShiftLeft","ShiftRight","KeyC","KeyV","KeyO","KeyM","KeyQ","KeyE","Home"];
 const HIDDEN_MESHES=["realm","island","sky","water"];
@@ -49,9 +47,6 @@ export async function mountTrainScene(host: HTMLElement, signal: AbortSignal, ac
     next.outputColorSpace = THREE.SRGBColorSpace;
     const element=next.domElement;
     element.tabIndex = 0;
-    element.setAttribute("role", "group");
-    element.setAttribute("aria-label", CANVAS_LABEL);
-    element.setAttribute("aria-keyshortcuts", CANVAS_SHORTCUTS);
     return next;
   };
   let renderer = createRenderer(graphicsQuality);
@@ -100,7 +95,6 @@ export async function mountTrainScene(host: HTMLElement, signal: AbortSignal, ac
   void syncAvatar();
   const torchLoading=torch.load();
   const adaptiveGraphics:AdaptiveGraphicsState={scale:1,slowFrames:0,fastFrames:0};
-  const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
   let disposed = false;
   let switching = false;
   let frame = 0;
@@ -229,7 +223,6 @@ export async function mountTrainScene(host: HTMLElement, signal: AbortSignal, ac
     let yaw = startYaw;
     heading=startYaw+Math.PI;
     let pitch = 0;
-    let paused = reducedMotion.matches;
     let suspended = false;
     let inView = true;
     const timing:TrainTimingState={lastAt:NaN,remainder:0};
@@ -488,7 +481,7 @@ export async function mountTrainScene(host: HTMLElement, signal: AbortSignal, ac
         const dz = (-Math.sin(yaw)*strafe-Math.cos(yaw)*forward)*speed;
         const outside=Math.abs(player.x)>1.74||player.z>4.45||player.z<-4.45;
         if(!outside)exteriorTravel=0;
-        const drift=trainDrift(paused,outside,exteriorTravel);
+        const drift=trainDrift(false,outside,exteriorTravel);
         if(drift) {
           distance=(distance+delta*drift)%tileLength;
           if(outside)exteriorTravel=Math.min(MAX_EXTERIOR_TRAVEL,exteriorTravel+delta*drift);
@@ -514,7 +507,7 @@ export async function mountTrainScene(host: HTMLElement, signal: AbortSignal, ac
       }
       if(!trainFrameDue(pacer,graphicsQuality,now,fresh)) {frame=requestAnimationFrame(render);return;}
       const outside=Math.abs(player.x)>1.74||player.z>4.45||player.z<-4.45;
-      const drift=trainDrift(paused,outside,exteriorTravel);
+      const drift=trainDrift(false,outside,exteriorTravel);
       const walked=animationTravel>.0001;
       const nominalSpeed=player.prone?CRAWL_SPEED:sprinting?SPRINT_SPEED:WALK_SPEED;
       const locomotionScale=animationElapsed>0?animationTravel/(nominalSpeed*animationElapsed):0;
@@ -539,7 +532,7 @@ export async function mountTrainScene(host: HTMLElement, signal: AbortSignal, ac
         camera.position.addScaledVector(cameraDirection,boom);
       }
       const avatarVisible=perspective==="third"&&boom>.55;
-      const animating=avatar.update(player,heading,walked&&length>0,sprinting,avatarVisible,animationElapsed,reducedMotion.matches,locomotionScale);
+      const animating=avatar.update(player,heading,walked&&length>0,sprinting,avatarVisible,animationElapsed,false,locomotionScale);
       animationElapsed=animationTravel=0;
       if(outside!==castingOutside) {
         castingOutside=outside;
@@ -548,14 +541,14 @@ export async function mountTrainScene(host: HTMLElement, signal: AbortSignal, ac
       camera.updateMatrixWorld();
       updateRadioSpatial(now);
       const shadowPending=torch.update(camera,avatar.getHandSocket(),perspective==="first",avatarVisible,torchOccluders,now,heading,locked);
-      const equipmentAnimating=equipment?.update(simulationTime,torch.getBeam(),torchOccluders,reducedMotion.matches)??false;
+      const equipmentAnimating=equipment?.update(simulationTime,torch.getBeam(),torchOccluders,false)??false;
       if(equipmentAnimating)hoverDirty=true;
       if(showHitboxes) {
         charmRegion.enabled=equipment?.getCharmBounds(charmRegion.bounds)??false;
         hitboxes?.update(player,charmRegion);
       }
-      const radioAnimating=radioNotes?.update(now,reducedMotion.matches)??false;
-      const mediaAnimating=media?.update(simulationTime,reducedMotion.matches)??false;
+      const radioAnimating=radioNotes?.update(now,false)??false;
+      const mediaAnimating=media?.update(simulationTime,false)??false;
       renderer.render(scene,camera);
       if(graphicsQuality==="low") {
         const scale=adaptiveGraphics.scale;
@@ -638,7 +631,6 @@ export async function mountTrainScene(host: HTMLElement, signal: AbortSignal, ac
     window.addEventListener("blur", clearInput, { signal: events.signal });
     const syncTheme=()=>{updateSky();restart();};
     window.addEventListener("portrait:claimed",syncTheme,{signal:events.signal});
-    window.addEventListener("portrait:cleared",syncTheme,{signal:events.signal});
     window.addEventListener("keyup", event => { keys.delete(event.code); }, { signal: events.signal });
     const bindCanvas=()=>{
       const controller=new AbortController();
@@ -791,7 +783,6 @@ export async function mountTrainScene(host: HTMLElement, signal: AbortSignal, ac
       dispose, jump, use, reset, look,
       getPosition(){return {x:player.x,y:player.feet+(player.prone?PRONE_EYE_HEIGHT:EYE_HEIGHT),z:player.z,grounded:player.grounded};},
       getGraphics(){return graphicsQuality;},
-      getRadioSpatialFrame(){return radioMesh&&lastAudioAt!==-Infinity?audioFrame:null;},
       setRadioPlaying(value:boolean){radioNotes?.setPlaying(value);restart();},
       activateEquipment,
       getEquipmentState(){return equipment?.getState();},
@@ -849,7 +840,6 @@ export async function mountTrainScene(host: HTMLElement, signal: AbortSignal, ac
         material.color.set(enabled?color:"#302734");
         restart();
       },
-      setPaused(value: boolean) { paused=value; restart(); },
       setWorldSpeed(value:number) {
         const next=trainWorldSpeed(value);
         if(next===worldSpeed)return;

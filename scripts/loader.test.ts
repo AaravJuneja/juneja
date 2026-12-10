@@ -6,11 +6,10 @@ const layout = readFileSync(new URL("../src/layouts/Layout.astro", import.meta.u
 const script = [...layout.matchAll(/<script is:inline data-astro-rerun>([\s\S]*?)<\/script>/g)]
   .find((match) => match[1].includes("loader-seen"))![1];
 
-const setup = ({ seen = false, reduced = false, storageFails = false } = {}) => {
+const setup = ({ seen = false, storageFails = false } = {}) => {
   const attributes = new Set<string>();
   const timers = new Map<number, () => void>();
   const window = Object.assign(new EventTarget(), {
-    matchMedia: () => ({ matches: reduced }),
     setTimeout: (callback: () => void, delay: number) => {
       expect(delay).toBe(1500);
       timers.set(1, callback);
@@ -48,13 +47,11 @@ test("first visit activates before body paint and fails open without hydration o
   expect(state.sessionStorage.getItem()).toBe("1");
 });
 
-test("seen sessions and reduced motion do not activate the loader", () => {
-  for (const options of [{ seen: true }, { reduced: true }]) {
-    const state = setup(options);
-    expect(state.attributes.size).toBe(0);
-    expect(state.timers.size).toBe(0);
-    expect(state.sessionStorage.getItem()).toBe("1");
-  }
+test("seen sessions do not activate the loader", () => {
+  const state = setup({ seen: true });
+  expect(state.attributes.size).toBe(0);
+  expect(state.timers.size).toBe(0);
+  expect(state.sessionStorage.getItem()).toBe("1");
 });
 
 test("load and page swaps release the loader and cancel its deadline", () => {

@@ -1,5 +1,4 @@
 ---
-import { interests } from "../data";
 import { repositories as githubRepositories } from "../data/github-repositories.json";
 import { skins } from "../lib/trainCatalog";
 import { RADIO_STATIONS } from "../lib/trainRadio";
@@ -17,63 +16,57 @@ const repositories: NotebookRepository[] = githubRepositories.filter(repo=>!repo
 const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UTC"});
 ---
 
-  <section class="train-page" data-train aria-label="Night train carriage">
+  <section class="train-page" data-train>
     <img data-train-image src="/train/night.webp" draggable="false" alt="Train carriage" width="1120" height="700" loading="eager" decoding="async" fetchpriority="high" />
     <div data-train-canvas></div>
-    <h1 class="sr-only">Night train</h1>
-    <div class="train-reticle" aria-hidden="true">+</div>
-    <span class="sr-only" data-train-interaction role="status" aria-live="polite"></span>
-    <ul class="sr-only train-objects" aria-label="Carriage objects" data-train-objects>
-      {([["case","Travel case",true],["notebooks","Notebooks",true],["radio","Radio",true],["cord","Light cord",false],["lamps","Lamps",true],["desk","Writing desk",true],["luggage","Luggage racks",true],["door","Front door",false],["avatar","Torch catalog",true],["equipment:key","Brass key",false],["equipment:drawer","Desk drawer",false],["equipment:charm","Charm",false]] as const).map(([object,label,dialog])=><li><button type="button" data-train-object={object} aria-haspopup={dialog?"dialog":undefined}>{label}</button></li>)}
-    </ul>
-    <div class="train-sprint" data-train-stamina role="progressbar" aria-label="Sprint stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" hidden><div data-train-stamina-fill></div></div>
-    <nav class="train-menu" aria-label="Train menus">
-      <button class="train-menu-button" data-train-catalog type="button" aria-haspopup="dialog" aria-controls="catalog-panel">Catalog</button>
-      <button class="train-menu-button" data-train-graphics type="button" title="High: sharper graphics and torch shadows, more GPU use" aria-label="Graphics: Low. Switch to High" aria-pressed="false" disabled>Graphics: Low</button>
-      <button class="train-menu-button train-icon-button" data-train-sound type="button" title="Sound on" aria-label="Sound" aria-pressed="true">
-        <svg class="train-sound-waves" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg>
-        <svg class="train-sound-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /><path d="m16.5 14.5 5-5" /><path d="m16.5 9.5 5 5" /></svg>
+    <div class="train-reticle">+</div>
+    <div class="train-sprint" data-train-stamina hidden><div data-train-stamina-fill></div></div>
+    <nav class="train-menu">
+      <button class="train-menu-button" data-train-catalog type="button">Catalog</button>
+      <button class="train-menu-button" data-train-graphics type="button" title="High: sharper graphics and torch shadows, more GPU use" disabled>Graphics: Low</button>
+      <button class="train-menu-button train-icon-button" data-train-sound type="button" title="Sound on" data-pressed="true">
+        <svg class="train-sound-waves" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg>
+        <svg class="train-sound-muted" viewBox="0 0 24 24"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /><path d="m16.5 14.5 5-5" /><path d="m16.5 9.5 5 5" /></svg>
       </button>
-      <button class="train-menu-button train-icon-button" data-train-simulation type="button" title="Simulation" aria-label="Simulation" aria-haspopup="dialog" aria-controls="simulation-panel" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></svg>
+      <button class="train-menu-button train-icon-button" data-train-simulation type="button" title="Simulation" disabled>
+        <svg viewBox="0 0 24 24"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></svg>
       </button>
-      <button class="train-menu-button train-icon-button" data-train-keys type="button" title="Keyboard controls" aria-label="Keyboard controls" aria-haspopup="dialog" aria-controls="keys-panel">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></svg>
+      <button class="train-menu-button train-icon-button" data-train-keys type="button" title="Keyboard controls">
+        <svg viewBox="0 0 24 24"><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></svg>
       </button>
     </nav>
-    <button class="train-jump" data-train-jump type="button" aria-label="Jump. Tap again in the air to double jump" title="Jump" disabled>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
+    <button class="train-jump" data-train-jump type="button" title="Jump" disabled>
+      <svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
     </button>
-    <dl class="train-key-hints" aria-label="Quick controls">
+    <dl class="train-key-hints">
       <div><dt>Crawl</dt><dd><kbd>C</kbd></dd></div>
       <div><dt>Sprint</dt><dd><kbd>Ctrl</kbd></dd></div>
       <div><dt>Torch</dt><dd><kbd>Q</kbd></dd></div>
     </dl>
     <div class="train-message" data-train-message>
-      <p data-train-status role="status">Taking your seat…</p>
+      <p data-train-status>Taking your seat…</p>
       <button data-train-retry type="button" hidden>Retry 3D</button>
     </div>
     <noscript><p class="train-noscript">Enable JavaScript to explore the carriage in 3D</p></noscript>
-    <dialog id="travel-case" class="train-dialog" aria-labelledby="case-title">
-      <div class="train-panel"><button class="train-close" data-close type="button" aria-label="Close travel case">×</button><h2 id="case-title" tabindex="-1">In my case</h2>
-        <ul class="train-interests">{interests.map(interest=><li class="train-interest"><strong>{interest.title}</strong><p>{interest.description}</p></li>)}</ul>
-        <nav class="train-links" aria-label="More about Aarav"><a href="/team">Team</a><a href="/writeups">Writeups</a><a href="/achievements">Achievements</a></nav>
+    <dialog id="travel-case" class="train-dialog">
+      <div class="train-panel"><button class="train-close" data-close type="button">×</button><h2 tabindex="-1">In my case</h2>
+        <p class="train-lede">Whoops, I don’t have anything to put here (for now).</p>
         <footer class="train-footer"><a href="/train/credits.txt">Credits</a></footer>
       </div>
     </dialog>
-    <dialog id="lamp-panel" class="train-dialog train-lamp-dialog" aria-labelledby="lamp-title">
-      <div class="train-panel"><button class="train-close" data-close type="button" aria-label="Close lamp controls">×</button><h2 id="lamp-title" tabindex="-1">Lamplight</h2>
+    <dialog id="lamp-panel" class="train-dialog train-lamp-dialog">
+      <div class="train-panel"><button class="train-close" data-close type="button">×</button><h2 tabindex="-1">Lamplight</h2>
         <div class="train-lamp-row">
           <label>Lamp<select data-train-lamp>{["Pendant", "Sconce"].flatMap(kind=>[1,2,3].map(i=><option value={`NT_R02_Lamp_${kind}_0${i}`}>{kind} {i}</option>))}</select></label>
-          <button class="train-control-button" data-train-lamp-on type="button" aria-label="Light" aria-pressed="true" title="Turn light off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10" /><path d="M18.4 6.6a9 9 0 1 1-12.77.04" /></svg></button>
+          <button class="train-control-button" data-train-lamp-on type="button" data-pressed="true" title="Turn light off"><svg viewBox="0 0 24 24"><path d="M12 2v10" /><path d="M18.4 6.6a9 9 0 1 1-12.77.04" /></svg></button>
         </div>
         <label>Color<select data-train-lamp-color><option value="#ffffff">Amber</option><option value="#ff89bc">Rose</option><option value="#b5b5ff">Lavender</option></select></label>
       </div>
     </dialog>
-    <dialog id="notebook-panel" class="train-dialog" aria-labelledby="notebook-title">
+    <dialog id="notebook-panel" class="train-dialog">
       <div class="train-panel">
-        <button class="train-close" data-close type="button" aria-label="Close notebooks">×</button>
-        <h2 id="notebook-title" tabindex="-1">Notebooks</h2>
+        <button class="train-close" data-close type="button">×</button>
+        <h2 tabindex="-1">Notebooks</h2>
         <p class="train-lede">My public GitHub projects, newest first</p>
         {repositories.map(repo=><article class="train-repository">
           <h3><a href={repo.href} target="_blank" rel="noopener noreferrer">{repo.name}</a></h3>
@@ -83,48 +76,48 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
         <footer class="train-footer"><a href="https://github.com/AaravJuneja?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories on GitHub</a></footer>
       </div>
     </dialog>
-    <dialog id="catalog-panel" class="train-dialog train-catalog-dialog" aria-labelledby="catalog-title">
+    <dialog id="catalog-panel" class="train-dialog train-catalog-dialog">
       <div class="train-panel">
-        <button class="train-close" data-close type="button" aria-label="Close catalog">×</button>
-        <h2 id="catalog-title" tabindex="-1">Catalog</h2>
+        <button class="train-close" data-close type="button">×</button>
+        <h2 tabindex="-1">Catalog</h2>
         <p class="train-lede">Choose your torch finish</p>
         <div class="train-catalog-layout">
-        <section class="train-catalog-content" aria-label="Torch skins">
+        <section class="train-catalog-content">
           <div class="train-skin-grid" data-train-skins>
-            {skins.map(skin=><button class="train-skin-card" type="button" data-train-skin={skin.id} data-pattern={"pattern" in skin ? skin.pattern : "solid"} style={`--skin-a:${skin.colors[0]};--skin-b:${skin.colors[1]}`} aria-pressed="false">
-              <span class="train-skin-swatch" aria-hidden="true"></span><span>{skin.label}</span>
+            {skins.map(skin=><button class="train-skin-card" type="button" data-train-skin={skin.id} data-pattern={"pattern" in skin ? skin.pattern : "solid"} style={`--skin-a:${skin.colors[0]};--skin-b:${skin.colors[1]}`}>
+              <span class="train-skin-swatch"></span><span>{skin.label}</span>
             </button>)}
           </div>
         </section>
-        <aside class="train-catalog-detail" aria-label="Selected item">
-          <div class="train-skin-card train-detail-preview" data-train-detail-preview aria-hidden="true"><span class="train-skin-swatch"></span></div>
+        <aside class="train-catalog-detail">
+          <div class="train-skin-card train-detail-preview" data-train-detail-preview><span class="train-skin-swatch"></span></div>
           <h3 data-train-detail-title>Yellow</h3>
         </aside>
         </div>
-        <p class="train-catalog-status" data-train-catalog-status role="status" aria-live="polite" hidden></p>
+        <p class="train-catalog-status" data-train-catalog-status hidden></p>
       </div>
     </dialog>
-    <dialog id="charm-scare" class="train-scare-dialog" aria-label="Charm surprise" tabindex="-1">
-      <video data-train-scare-video muted playsinline preload="none" aria-hidden="true"></video>
+    <dialog id="charm-scare" class="train-scare-dialog" tabindex="-1">
+      <video data-train-scare-video muted playsinline preload="none"></video>
     </dialog>
-    <dialog id="simulation-panel" class="train-dialog train-simulation-dialog" aria-labelledby="simulation-title">
+    <dialog id="simulation-panel" class="train-dialog train-simulation-dialog">
       <div class="train-panel">
-        <button class="train-close" data-close type="button" aria-label="Close simulation controls">×</button>
-        <h2 id="simulation-title" tabindex="-1">Simulation</h2>
+        <button class="train-close" data-close type="button">×</button>
+        <h2 tabindex="-1">Simulation</h2>
         <p class="train-lede">Speed up or slow down the train, movement, jumps and stamina</p>
         <label class="train-world-speed">
           World speed
-          <input data-train-world-speed type="range" min="0.25" max="3" step="any" value="1" aria-valuetext="1×" />
-          <span data-train-world-speed-value aria-hidden="true">1×</span>
+          <input data-train-world-speed type="range" min="0.25" max="3" step="any" value="1" />
+          <span data-train-world-speed-value>1×</span>
         </label>
         <label><input data-train-hitboxes type="checkbox" /> Show hitboxes</label>
         <p class="train-lede">Amber: solid collisions. Cyan: clickable areas. Pink: your body</p>
       </div>
     </dialog>
-    <dialog id="keys-panel" class="train-dialog train-keys-dialog" aria-labelledby="keys-title">
+    <dialog id="keys-panel" class="train-dialog train-keys-dialog">
       <div class="train-panel">
-        <button class="train-close" data-close type="button" aria-label="Close keys">×</button>
-        <h2 id="keys-title" tabindex="-1">Keys</h2>
+        <button class="train-close" data-close type="button">×</button>
+        <h2 tabindex="-1">Keys</h2>
         <p class="train-lede">Click the carriage to take control</p>
         <dl class="train-key-list">
           <div><dt><kbd>Space</kbd></dt><dd>Jump; press again to double jump</dd></div>
@@ -138,29 +131,29 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
         <p class="train-touch-help">On touch screens, drag to look. Drag with two fingers to walk, farther to sprint. Tap the jump button, then tap again in the air to double jump</p>
       </div>
     </dialog>
-    <dialog id="radio-panel" class="train-dialog train-radio-dialog" aria-labelledby="radio-title">
+    <dialog id="radio-panel" class="train-dialog train-radio-dialog">
       <div class="train-panel">
-        <button class="train-close" data-close type="button" aria-label="Close radio">×</button>
-        <h2 id="radio-title" tabindex="-1">Radio</h2>
+        <button class="train-close" data-close type="button">×</button>
+        <h2 tabindex="-1">Radio</h2>
+        <audio data-train-radio-audio crossorigin="anonymous" preload="none"></audio>
         <div class="radio-display">
-          <p class="radio-track" data-train-radio-title>Nothing playing</p>
-          <p data-train-radio-status role="status" aria-live="polite"></p>
-          <div class="radio-tuner" aria-hidden="true"><i data-train-radio-needle></i></div>
+          <select class="radio-station" data-train-radio-station>{RADIO_STATIONS.map(station=><option value={station.id}>{station.name}</option>)}</select>
+          <p data-train-radio-status>Off</p>
+          <div class="radio-tuner"><i data-train-radio-needle></i></div>
         </div>
         <div class="radio-transport">
-          <button class="train-control-button" type="button" data-train-radio-play data-playing="false" aria-label="Play" title="Play" disabled>
-            <svg class="radio-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>
-            <svg class="radio-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></svg>
+          <button class="train-control-button" type="button" data-train-radio-play data-playing="false" title="Play" disabled>
+            <svg class="radio-play-icon" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>
+            <svg class="radio-pause-icon" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></svg>
           </button>
-          <button class="train-control-button" type="button" data-train-radio-next aria-label="Next track" title="Next track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v16" /><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></svg></button>
-          <label class="radio-volume"><span class="sr-only">Volume</span><input data-train-radio-volume type="range" min="0" max="100" value="100" aria-label="Radio volume" disabled /><output data-train-radio-volume-value>100%</output></label>
+          <div class="radio-volume"><input data-train-radio-volume type="range" min="0" max="100" value="100" title="Volume" disabled /><output data-train-radio-volume-value>100%</output></div>
         </div>
-        <label>Listen to<select data-train-radio-mode disabled><option value="playlist">My playlist</option><option value="live">Live radio</option></select></label>
-        <label data-train-radio-station-row hidden>Station<select data-train-radio-station>{RADIO_STATIONS.map(station=><option value={station.id}>{station.name}</option>)}</select></label>
-        <label class="radio-spatial"><input data-train-radio-spatial type="checkbox" checked /> 3D sound</label>
-        <p class="train-lede radio-help" data-train-radio-spatial-unavailable hidden>3D sound is unavailable in this browser</p>
         <p class="train-lede radio-help" data-train-radio-volume-help hidden>Use your device volume buttons</p>
-        <a data-train-radio-link target="_blank" rel="noopener noreferrer" hidden>Visit station</a>
+        <div class="radio-options">
+          <label class="radio-spatial"><input data-train-radio-spatial type="checkbox" checked /> 3D sound</label>
+          <a data-train-radio-link target="_blank" rel="noopener noreferrer" href={RADIO_STATIONS[0].homepage}>Stream provided by {RADIO_STATIONS[0].provider}</a>
+        </div>
+        <p class="train-lede radio-help" data-train-radio-spatial-unavailable hidden>3D sound is unavailable in this browser</p>
       </div>
     </dialog>
   </section>
@@ -169,10 +162,9 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
   import { skins } from "../lib/trainCatalog";
   import { createTrainAudio } from "../lib/trainAudio";
   import { readGraphicsPreference,saveGraphicsPreference } from "../lib/trainGraphics";
-  import {RADIO_STATIONS,defaultRadioSource,radioStation,type RadioCommand,type RadioState} from "../lib/trainRadio";
+  import { RADIO_STATIONS, defaultRadioSource, radioStation } from "../lib/trainRadio";
+  import { createTrainRadio, type RadioState } from "../lib/trainRadioPlayback";
   import type { EquipmentEvent } from "../lib/trainEquipment";
-  const OBJECT_NAMES:Record<string,string>={case:"Travel case",radio:"Radio",cord:"Light cord",notebooks:"Notebooks",desk:"Writing desk",luggage:"Luggage rack",door:"Front door","equipment:key":"Brass key","equipment:drawer":"Desk drawer","equipment:charm":"Charm"};
-  const EQUIPMENT_MESSAGES:Record<EquipmentEvent,string>={key:"Picked up a small brass key",locked:"The drawer is locked",open:"The drawer slides open. Something glints inside",close:"Drawer closed",charm:"The charm vanishes",none:"Nothing to do there right now"};
   const EQUIPMENT_SOUNDS={key:"key",locked:"locked",open:"drawer-open",close:"drawer-close",charm:"charm"} as const;
   function initTrain() {
     const root = document.querySelector<HTMLElement>("[data-train]");
@@ -183,7 +175,6 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
     const image = get<HTMLImageElement>("image");
     const status = get<HTMLElement>("status");
     const message = get<HTMLElement>("message");
-    const interaction=get<HTMLElement>("interaction");
     const reticle=root.querySelector<HTMLElement>(".train-reticle")!;
     const catalogButton = get<HTMLButtonElement>("catalog");
     const graphicsButton=get<HTMLButtonElement>("graphics");
@@ -217,7 +208,6 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
       const value=worldSpeed.valueAsNumber;
       const label=`${Number(value.toFixed(2))}×`;
       worldSpeedValue.textContent=label;
-      worldSpeed.setAttribute("aria-valuetext",label);
       session?.setWorldSpeed(value);
     };
     let request: AbortController | undefined;
@@ -225,13 +215,9 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
     let graphicsQuality:"low"|"high"="low";
     try {graphicsQuality=readGraphicsPreference(sessionStorage);} catch {}
     const syncGraphicsButton=()=>{
-      const next=graphicsQuality==="low"?"high":"low";
       const label=`Graphics: ${graphicsQuality==="low"?"Low":"High"}`;
       graphicsButton.textContent=label;
       graphicsButton.title="High: sharper graphics and torch shadows, more GPU use";
-      graphicsButton.removeAttribute("aria-busy");
-      graphicsButton.setAttribute("aria-label",`${label}. Switch to ${next==="low"?"Low":"High"}`);
-      graphicsButton.setAttribute("aria-pressed",String(graphicsQuality==="high"));
     };
     syncGraphicsButton();
     const setCatalogStatus = (value: string) => {
@@ -241,7 +227,7 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
     const syncCatalog = () => {
       const equipment = session?.getEquipment();
       for (const button of root.querySelectorAll<HTMLButtonElement>("[data-train-skin]")) {
-        button.setAttribute("aria-pressed", String(equipment?.skin === button.dataset.trainSkin));
+        button.toggleAttribute("data-equipped", equipment?.skin === button.dataset.trainSkin);
       }
       const skin=skins.find(item=>item.id===equipment?.skin)??skins.find(item=>item.id==="yellow")!;
       detailTitle.textContent=skin.label;
@@ -250,33 +236,21 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
       detailPreview.style.setProperty("--skin-b",skin.colors[1]);
     };
     const events = new AbortController();
-    let radioState:RadioState|undefined;
     const radioPlay=get<HTMLButtonElement>("radio-play");
-    const radioNext=get<HTMLButtonElement>("radio-next");
-    const radioMode=get<HTMLSelectElement>("radio-mode");
     const radioStationSelect=get<HTMLSelectElement>("radio-station");
     const radioVolume=get<HTMLInputElement>("radio-volume");
     const radioSpatial=get<HTMLInputElement>("radio-spatial");
-    const commandRadio=(detail:RadioCommand)=>window.dispatchEvent(new CustomEvent("music:command",{detail}));
-    const syncRadio=()=>{
-      if(!radioState)return;
-      const state=radioState;
-      const station=radioStation(state.source);
-      const live=!!station;
-      radioPlay.disabled=false;radioMode.disabled=false;
-      const playing=state.playing||state.loading;
+    const radioStatus=get<HTMLElement>("radio-status");
+    const radioLink=get<HTMLAnchorElement>("radio-link");
+    const syncRadio=(state:Readonly<RadioState>)=>{
+      const { station } = state;
+      const playing=state.status==="live"||state.status==="tuning";
       radioPlay.dataset.playing=String(playing);
-      radioPlay.setAttribute("aria-label",playing?"Pause":"Play");
       radioPlay.title=playing?"Pause":"Play";
-      radioNext.hidden=live;radioNext.disabled=live;
-      radioMode.value=live?"live":"playlist";
-      if(station)radioStationSelect.value=station.id;
-      get("radio-station-row").hidden=!live;
-      get("radio-title").textContent=state.title;
-      const status=state.error?live?"No signal. Press Play to try again or pick another station":"Could not play this track. Press Play to try again":state.loading?live?"Tuning in…":"Loading…":state.playing?state.volume===0?"Muted":live?"Live":"Playing":live?"Off":"Paused";
-      const statusElement=get("radio-status");
-      if(statusElement.textContent!==status)statusElement.textContent=status;
-      get("radio-needle").style.left=station?`${16+RADIO_STATIONS.indexOf(station)*31}%`:"50%";
+      radioStationSelect.value=station.id;
+      const status={off:"Off",tuning:"Tuning in…",live:state.volume===0?"Muted":"Live",error:"No signal. Press Play to try again or pick another station"}[state.status];
+      if(radioStatus.textContent!==status)radioStatus.textContent=status;
+      get("radio-needle").style.left=`${100*(RADIO_STATIONS.indexOf(station)+.5)/RADIO_STATIONS.length}%`;
       radioVolume.disabled=!state.volumeSupported;
       radioVolume.value=String(Math.round(state.volume*100));
       radioSpatial.checked=state.spatialEnabled;
@@ -284,31 +258,35 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
       get("radio-spatial-unavailable").hidden=state.spatialSupported;
       get("radio-volume-value").textContent=`${Math.round(state.volume*100)}%`;
       get("radio-volume-help").hidden=state.volumeSupported;
-      const link=get<HTMLAnchorElement>("radio-link");link.hidden=!station;
-      if(station) {link.href=station.homepage;link.textContent=`Stream provided by ${station.provider}`;}
-      session?.setRadioPlaying(state.playing&&!state.error&&state.volume>0);
+      if (radioLink.href !== station.homepage) {
+        radioLink.href=station.homepage;
+        radioLink.textContent=`Stream provided by ${station.provider}`;
+      }
+      session?.setRadioPlaying(state.status==="live"&&state.volume>0);
     };
-    window.addEventListener("music:state",event=>{radioState=event.detail;syncRadio();},{signal:events.signal});
-    window.addEventListener("music:request-spatial",()=>window.dispatchEvent(new CustomEvent("music:spatial",{detail:session?.getRadioSpatialFrame()??null})),{signal:events.signal});
-    radioPlay.addEventListener("click",()=>commandRadio({action:"toggle"}),{signal:events.signal});
-    radioNext.addEventListener("click",()=>commandRadio({action:"next"}),{signal:events.signal});
-    radioVolume.addEventListener("input",()=>commandRadio({volume:Number(radioVolume.value)/100}),{signal:events.signal});
-    radioSpatial.addEventListener("change",()=>commandRadio({spatial:radioSpatial.checked}),{signal:events.signal});
-    radioMode.addEventListener("change",()=>commandRadio({source:radioMode.value==="playlist"?"playlist":defaultRadioSource(morning)}),{signal:events.signal});
-    radioStationSelect.addEventListener("change",()=>{const station=radioStation(radioStationSelect.value);if(station)commandRadio({source:station.id});},{signal:events.signal});
-    window.dispatchEvent(new CustomEvent("music:request-state"));
+    const radio=createTrainRadio(get<HTMLAudioElement>("radio-audio"),events.signal,syncRadio);
+    let radioChosen=false;
+    radioPlay.disabled=false;
+    syncRadio(radio.state);
+    radioPlay.addEventListener("click",()=>{radioChosen=true;radio.toggle();},{signal:events.signal});
+    radioVolume.addEventListener("input",()=>radio.setVolume(radioVolume.valueAsNumber/100),{signal:events.signal});
+    radioSpatial.addEventListener("change",()=>radio.setSpatial(radioSpatial.checked),{signal:events.signal});
+    radioStationSelect.addEventListener("change",()=>{
+      const station=radioStation(radioStationSelect.value);
+      if (!station) return;
+      radioChosen=true;
+      radio.select(station);
+    },{signal:events.signal});
     const audio=createTrainAudio(events.signal);
     const soundButton=get<HTMLButtonElement>("sound");
     const syncSoundButton=()=>{
       const on=audio.isEnabled();
       soundButton.title=on?"Sound on":"Sound off";
-      soundButton.setAttribute("aria-pressed",String(on));
+      soundButton.dataset.pressed=String(on);
     };
     syncSoundButton();
     const syncAmbience=()=>audio.setAmbience(root.dataset.live==="true"&&!document.hidden);
-    const announce=(text:string)=>{interaction.textContent="";requestAnimationFrame(()=>{interaction.textContent=text;});};
     const equipmentEvent=(event:EquipmentEvent)=>{
-      announce(EQUIPMENT_MESSAGES[event]);
       if(event!=="none")audio.play(EQUIPMENT_SOUNDS[event]);
       if(event==="open")prepareScare();
       if(event==="charm")showScare();
@@ -360,36 +338,30 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
     scareDialog.addEventListener("click",event=>{if(event.target===scareVideo)closeDialog(scareDialog);},{signal:events.signal});
     const refreshLamp = () => {
       const state = lamps.get(lamp.value) ?? {enabled:true,color:"#ffffff"};
-      lampOn.setAttribute("aria-pressed",String(state.enabled));
+      lampOn.dataset.pressed=String(state.enabled);
       lampOn.title=state.enabled?"Turn light off":"Turn light on";
       lampColor.value=state.color;
     };
-    const changeLamp = () => { const state={enabled:lampOn.getAttribute("aria-pressed")==="true",color:lampColor.value}; lamps.set(lamp.value,state); session?.setLamp(lamp.value,state.enabled,state.color); };
-    const radio = () => {
-      openDialog(radioDialog);
-      window.dispatchEvent(new CustomEvent("music:request-state"));
-    };
+    const changeLamp = () => { const state={enabled:lampOn.dataset.pressed==="true",color:lampColor.value}; lamps.set(lamp.value,state); session?.setLamp(lamp.value,state.enabled,state.color); };
     const activate = (object: string) => {
       if (object==="case"||object==="luggage") openDialog(caseDialog);
-      else if (object==="cord") {toggleDay();announce(morning?"Morning outside the windows":"Night outside the windows");}
-      else if (object==="radio") radio();
+      else if (object==="cord") toggleDay();
+      else if (object==="radio") openDialog(radioDialog);
       else if (object==="notebooks"||object==="desk") openDialog(notebookDialog);
-      else if (object==="door") {audio.play("locked");announce("The front carriage is closed. Use the open rear platform to step outside");}
+      else if (object==="door") audio.play("locked");
       else if (object==="lamps") { refreshLamp(); openDialog(lampDialog); }
       else if (object==="avatar") openDialog(catalogDialog);
-      else if (object.startsWith("equipment:")) { if (!session?.activateEquipment(object)) equipmentEvent("none"); }
+      else if (object.startsWith("equipment:")) session?.activateEquipment(object);
       else if (object.startsWith("NT_R02_Lamp")) { lamp.value=object; refreshLamp(); openDialog(lampDialog); }
     };
     let morning = false;
-    let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const syncMotion = () => {
-      session?.setPaused(paused);
-    };
     const toggleDay = () => {
       morning = !morning;
       image.src = `/train/${morning ? "morning" : "night"}.webp`;
       image.alt = "Train carriage";
       session?.setDay(morning);
+      const station=radioStation(defaultRadioSource(morning));
+      if (!radioChosen&&station) radio.select(station);
     };
     const stop = () => {
       scareVideo.pause();
@@ -428,16 +400,12 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
           failed:fallback, activate,
           equipment:equipmentEvent,
           sound(name,options){audio.play(name,options);},
-          radioSpatial(frame){window.dispatchEvent(new CustomEvent("music:spatial",{detail:frame}));},
+           radioSpatial:radio.setFrame,
           hover(object) {
             reticle.dataset.active=String(!!object);
-            const name=object?OBJECT_NAMES[object]??"Lamp":"";
-            interaction.textContent=object?`${name}. Press E to interact`:"";
           },
           stamina(energy,sprinting,exhausted) {
             stamina.hidden=energy>=1&&!sprinting;
-            stamina.setAttribute("aria-valuenow",String(Math.round(energy*100)));
-            stamina.setAttribute("aria-valuetext",exhausted?"Recovering":`${Math.round(energy*100)}%`);
             stamina.dataset.exhausted=String(exhausted);
             staminaFill.style.transform=`scaleX(${energy})`;
           },
@@ -445,7 +413,7 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
         }, graphicsQuality);
         if (pending.signal.aborted) { mounted.dispose(); return; }
         session = mounted;
-        syncRadio();
+        syncRadio(radio.state);
         graphicsQuality=session.getGraphics();
         syncGraphicsButton();
         graphicsButton.disabled=false;
@@ -454,7 +422,6 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
         syncWorldSpeed();
         session.setHitboxes(hitboxes.checked);
         session.setDay(morning);
-        syncMotion();
         for (const [name,state] of lamps) session.setLamp(name,state.enabled,state.color);
         if (dialogs.some(dialog=>dialog.open)) session.setSuspended(true);
         syncCatalog();
@@ -480,8 +447,6 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
       const next=graphicsQuality==="low"?"high":"low";
       graphicsButton.disabled=true;
       graphicsButton.title=`Loading ${next} graphics…`;
-      graphicsButton.setAttribute("aria-label",`Loading ${next} graphics`);
-      graphicsButton.setAttribute("aria-busy","true");
       void target.setGraphics(next).then(loaded=>{
         if(loaded&&session===target) {
           graphicsQuality=next;
@@ -492,10 +457,6 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
         graphicsButton.disabled=false;
         syncGraphicsButton();
       });
-    },{signal:events.signal});
-    get<HTMLElement>("objects").addEventListener("click",event=>{
-      const button=event.target instanceof Element?event.target.closest<HTMLButtonElement>("[data-train-object]"):null;
-      if(button?.dataset.trainObject)activate(button.dataset.trainObject);
     },{signal:events.signal});
     keysButton.addEventListener("click",()=>openDialog(keysDialog),{signal:events.signal});
     simulationButton.addEventListener("click",()=>openDialog(simulationDialog),{signal:events.signal});
@@ -518,7 +479,7 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
     },{signal:events.signal});
     lamp.addEventListener("change",refreshLamp,{signal:events.signal});
     lampOn.addEventListener("click",()=>{
-      lampOn.setAttribute("aria-pressed",String(lampOn.getAttribute("aria-pressed")!=="true"));
+      lampOn.dataset.pressed=String(lampOn.dataset.pressed!=="true");
       changeLamp();refreshLamp();
     },{signal:events.signal});
     lampColor.addEventListener("change",changeLamp,{signal:events.signal});
@@ -529,11 +490,9 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
       dialog.addEventListener("cancel",event=>{event.preventDefault();closeDialog(dialog);},{signal:events.signal});
       dialog.addEventListener("close",()=>session?.setSuspended(dialogs.some(panel=>panel.open)),{signal:events.signal});
     }
-    matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (event) => { paused = event.matches; syncMotion(); }, { signal: events.signal });
     document.addEventListener("astro:before-swap", () => { stop(); events.abort(); }, { once: true, signal: events.signal });
-    window.addEventListener("pagehide", stop, { signal: events.signal });
+    window.addEventListener("pagehide", () => { radio.stop(); stop(); }, { signal: events.signal });
     window.addEventListener("pageshow", (event) => { if (event.persisted) void start(); }, { signal: events.signal });
-    syncMotion();
     void start();
   }
   initTrain();
@@ -541,8 +500,9 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
 </script>
 
 <style>
-  .train-page { --train-background:#171322;--train-surface:#201927;--train-text:#eee1c9;--train-muted:#c3b3c4;--train-line:#594957;--train-accent:#f2c57d;--train-edge:#74604e;--train-hover:#4f2a2a;position: fixed; inset: 0; height: 100dvh; overflow: hidden; isolation: isolate; color: var(--train-text); background: var(--train-background); }
-  :global(:root[data-portrait]) .train-page { --train-background:var(--color-background);--train-surface:var(--color-raised-surface);--train-text:var(--color-text);--train-muted:var(--color-muted-text);--train-line:var(--color-line);--train-accent:var(--color-accent-soft);--train-edge:var(--color-line);--train-hover:var(--color-surface); }
+  .train-page { --train-background:#171322;--train-surface:#201927;--train-text:#eee1c9;--train-muted:#c3b3c4;--train-line:#594957;--train-accent:#f2c57d;--train-edge:#826c58;--train-hover:#4f2a2a;position: fixed; inset: 0; height: 100dvh; overflow: hidden; isolation: isolate; color: var(--train-text); background: var(--train-background); }
+  :global(:root[data-portrait]) .train-page { --train-background:var(--color-background);--train-surface:var(--color-raised-surface);--train-text:var(--color-text);--train-muted:var(--color-muted-text);--train-line:var(--color-line);--train-accent:var(--color-accent-soft);--train-edge:var(--color-control-line);--train-hover:var(--color-surface); }
+  :global(:root[data-light]) .train-page { --train-background:#f5e9d8;--train-surface:#fcf4e6;--train-text:#32251e;--train-muted:#665243;--train-line:#d1bfa7;--train-accent:#714e18;--train-edge:#8f745d;--train-hover:#ebdcc5; }
   .train-page { user-select:none;-webkit-user-select:none; }
   .train-page > img, [data-train-canvas] { position: absolute; inset: 0; width: 100%; height: 100%; }
   .train-page > img { object-fit: cover; }
@@ -552,7 +512,7 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
   [data-train-canvas] :global(canvas) { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
   [data-train-canvas] :global(canvas:active) { cursor: grabbing; }
   [data-train-canvas] :global(canvas:focus) { outline:none; }
-  .train-page:has(:global(canvas:focus-visible)) .train-reticle { color:var(--train-accent);opacity:1;font-weight:600; }
+  .train-page:has(:global(canvas:focus-visible)) .train-reticle { color:#f2c57d;opacity:1;font-weight:600; }
   button, summary { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 3px; background: transparent; color: var(--train-text); font: 500 13px/1.3 Outfit, sans-serif; cursor: pointer; }
   button:hover, summary:hover { background: var(--train-hover); }
   button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--train-accent); outline-offset: 2px; }
@@ -560,15 +520,15 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
   .train-message, .train-noscript { position: absolute; left: max(28px, env(safe-area-inset-left)); bottom: calc(140px + env(safe-area-inset-bottom)); max-width: min(42ch, calc(100% - 56px)); padding: 12px 16px; background: var(--train-background); font-size: 14px; line-height: 1.5; }
   .train-message p { margin: 0; }
   .train-message button { margin-top: 8px; color: var(--train-accent); }
-  .train-reticle { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:.5;color:var(--train-text);font:18px/1 Outfit,sans-serif; }
-  .train-reticle[data-active="true"] { color:var(--train-accent);opacity:1; }
+  .train-reticle { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:.5;color:#eee1c9;text-shadow:0 1px 3px #171322;font:18px/1 Outfit,sans-serif; }
+  .train-reticle[data-active="true"] { color:#f2c57d;opacity:1; }
   .train-sprint { position:absolute;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));width:104px;height:4px;transform:translateX(-50%);overflow:hidden;border-radius:2px;background:rgb(238 225 201 / 18%);pointer-events:none; }
-  .train-sprint > div { height:100%;background:var(--train-text);transform-origin:left; }
+  .train-sprint > div { height:100%;background:#eee1c9;transform-origin:left; }
   .train-sprint[data-exhausted="true"] > div { background:#d89179; }
   .train-dialog { margin:auto;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 48px);border:1px solid var(--train-edge);border-radius:6px;background:var(--train-surface);color:var(--train-text);overflow:auto; }
   .train-dialog { user-select:none;-webkit-user-select:none; }
   .train-dialog:focus,.train-panel h2:focus { outline:none; }
-  .train-interest p,.train-repository p,.train-repository a,.radio-track { user-select:text;-webkit-user-select:text; }
+  .train-lede,.train-repository p,.train-repository a { user-select:text;-webkit-user-select:text; }
   .train-panel select:focus-visible,.train-panel input:focus-visible { outline:2px solid var(--train-accent);outline-offset:2px; }
   .train-dialog::backdrop { background:rgb(8 5 14 / 70%); }
   .train-scare-dialog { position:fixed;inset:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#000;overflow:hidden; }
@@ -576,26 +536,16 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
   .train-scare-dialog video { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 50%; }
   .train-scare-dialog[open] video { animation:charm-scare-in 900ms linear both; }
   @keyframes charm-scare-in { 0% { opacity:0;transform:scale(0); } 9% { opacity:1;transform:scale(.96); } 16%,100% { opacity:1;transform:scale(1); } }
-  @media (prefers-reduced-motion:reduce) {
-    .train-scare-dialog[open] video { animation:charm-scare-fade 900ms linear both; }
-    @keyframes charm-scare-fade { 0% { opacity:0; } 12%,100% { opacity:1; } }
-  }
   .train-panel { position:relative;padding:clamp(20px,4vw,28px);font:400 16px/1.6 Outfit,sans-serif; }
   .train-panel > :last-child { margin-bottom:0; }
   .train-panel h2 { margin:0 44px 12px 0;font:600 clamp(26px,5vw,32px)/1.15 Outfit,sans-serif; }
   .train-close { position:absolute;right:12px;top:12px;font-size:25px; }
   .train-lede { margin:0 0 24px;color:var(--train-muted); }
-  .train-interests { list-style:none;margin:20px 0 0;padding:0; }
-  .train-interest { border-top:1px solid var(--train-line);padding-block:14px; }
-  .train-interest strong { color:var(--train-accent);font-size:17px;font-weight:500; }
-  .train-interest p { margin:4px 0 0;line-height:1.6; }
   .train-repository { border-top:1px solid var(--train-line);padding-block:20px; }
   .train-repository h3 { margin:0 0 10px;font-size:18px;font-weight:500;overflow-wrap:anywhere; }
   .train-repository p { margin:0 0 10px;line-height:1.6; }
   .train-repository-meta { display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;color:var(--train-muted);font-size:13px; }
   .train-repository-meta span { margin-left:8px; }
-  .train-links { display:flex;flex-wrap:wrap;gap:20px;margin-block:20px; }
-  .train-links a { display:inline-flex;min-height:44px;align-items:center; }
   .train-footer { margin-top:16px;padding-top:12px;border-top:1px solid var(--train-line);font-size:13px; }
   .train-footer a { display:inline-flex;align-items:center;min-height:44px;color:var(--train-muted); }
   .train-panel label { display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:12px;margin-block:16px; }
@@ -604,7 +554,7 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
   .train-panel input { width:20px;height:20px;accent-color:var(--train-accent); }
   .train-control-button { display:inline-grid;place-items:center;flex-shrink:0;width:44px;height:44px;padding:10px;border:1px solid var(--train-edge);background:var(--train-background); }
   .train-control-button svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
-  .train-control-button[aria-pressed="true"] { color:var(--train-accent);border-color:var(--train-accent); }
+  .train-control-button[data-pressed="true"] { color:var(--train-accent);border-color:var(--train-accent); }
   .train-lamp-dialog { width:min(380px,calc(100vw - 24px)); }
   .train-lamp-dialog label { grid-template-columns:54px minmax(0,1fr); }
   .train-lamp-row { display:flex;align-items:center;gap:10px;margin-block:20px 16px; }
@@ -629,13 +579,12 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
     .train-jump:disabled { opacity:.4; }
   }
   .train-icon-button svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
-  .train-menu .train-icon-button[aria-pressed="true"] { background:var(--train-hover);border-color:var(--train-text); }
-  .train-icon-button[aria-busy="true"] svg { opacity:.4; }
-  .train-sound-muted,[data-train-sound][aria-pressed="false"] .train-sound-waves { display:none; }
-  [data-train-sound][aria-pressed="false"] .train-sound-muted { display:block; }
+  .train-menu .train-icon-button[data-pressed="true"] { background:var(--train-hover);border-color:var(--train-text); }
+  .train-sound-muted,[data-train-sound][data-pressed="false"] .train-sound-waves { display:none; }
+  [data-train-sound][data-pressed="false"] .train-sound-muted { display:block; }
   .train-key-hints { position:absolute;right:max(24px,env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));display:grid;gap:8px;margin:0;pointer-events:none;color:var(--train-text); }
   .train-key-hints > div { display:flex;justify-content:flex-end;align-items:center;gap:12px; }
-  .train-key-hints dt { font:600 23px/1 Outfit,sans-serif; }
+  .train-key-hints dt { color:#eee1c9;text-shadow:0 1px 3px #171322;font:600 23px/1 Outfit,sans-serif; }
   .train-key-hints dd { margin:0; }
   .train-key-hints kbd { box-sizing:border-box;display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--train-edge);border-bottom-width:5px;border-radius:4px;background:var(--train-surface);font:600 15px/1 Outfit,sans-serif; }
   .train-catalog-dialog { width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px); }
@@ -657,7 +606,7 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
   .train-detail-preview .train-skin-swatch { display:block;width:100%;height:130px; }
   .train-skin-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px; }
   .train-skin-card { display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;justify-items:start;gap:8px;min-width:0;min-height:54px;padding:6px 8px;border:1px solid var(--train-line);text-align:left;font-size:13px; }
-  .train-skin-card[aria-pressed="true"] { border-color:var(--train-accent);background:var(--train-hover); }
+  .train-skin-card[data-equipped] { border-color:var(--train-accent);background:var(--train-hover); }
   .train-skin-card > span:last-child { overflow-wrap:anywhere; }
   .train-skin-swatch { width:32px;height:32px;border:1px solid rgb(255 255 255 / 24%);border-radius:3px;background:linear-gradient(135deg,var(--skin-a),var(--skin-b)); }
   .train-skin-card[data-pattern="checks"] .train-skin-swatch { background:repeating-conic-gradient(var(--skin-a) 0% 25%,var(--skin-b) 0% 50%) 0 0/12px 12px; }
@@ -675,10 +624,11 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
   .train-skin-card[data-pattern="foil"] .train-skin-swatch { background:repeating-conic-gradient(from 20deg,var(--skin-a),var(--skin-b) 18%,#f5dcff 28%,var(--skin-a) 38%); }
   .train-skin-card[data-pattern="gradient"] .train-skin-swatch { background:linear-gradient(120deg,var(--skin-a),var(--skin-b),var(--skin-a)); }
   .train-radio-dialog { width:min(460px,calc(100vw - 24px)); }
-  .radio-display { position:relative;padding:18px;border:2px solid var(--train-edge);border-radius:4px;background:#161611;color:#ead9a4;box-shadow:inset 0 2px 10px #0008; }
-  .radio-track { margin:0 20px 6px 0;font-size:20px;font-weight:600;overflow-wrap:anywhere; }
+  .radio-display { position:relative;padding:clamp(10px,3.5vw,18px);border:2px solid var(--train-edge);border-radius:4px;background:#161611;color:#ead9a4;box-shadow:inset 0 2px 10px #0008; }
+  .train-panel .radio-station { display:block;margin:0 0 8px;color-scheme:dark;border-color:#85764f;background:#161611;color:#ead9a4;font-size:clamp(14px,3.8vw,16px);font-weight:600; }
+  .train-panel .radio-station:focus-visible { outline-color:#ead9a4; }
   [data-train-radio-status] { margin:0;color:#c4b585;font-size:13px; }
-  .radio-tuner { position:relative;display:flex;justify-content:space-between;margin-top:22px;padding-top:12px;background:repeating-linear-gradient(90deg,#85764f 0 1px,transparent 1px 4%);background-size:100% 7px;background-repeat:no-repeat;font-size:10px; }
+  .radio-tuner { position:relative;height:9px;margin-top:14px;background:repeating-linear-gradient(90deg,#85764f 0 1px,transparent 1px 4%); }
   .radio-tuner i { position:absolute;top:-4px;bottom:0;width:2px;background:#cb8061;transition:left .25s; }
   .radio-transport { display:flex;align-items:center;gap:10px;margin-top:16px; }
   .radio-transport button { border-bottom-width:3px; }
@@ -686,15 +636,13 @@ const commitDate = new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UT
   .radio-transport button:disabled { opacity:.45;cursor:default; }
   .radio-pause-icon,[data-train-radio-play][data-playing="true"] .radio-play-icon { display:none; }
   [data-train-radio-play][data-playing="true"] .radio-pause-icon { display:block; }
-  .train-radio-dialog label { grid-template-columns:80px minmax(0,1fr); }
-  .train-radio-dialog .radio-volume { flex:1;min-width:0;grid-template-columns:minmax(0,1fr) 38px;gap:8px;margin:0; }
+  .radio-volume { display:grid;align-items:center;flex:1;min-width:0;grid-template-columns:minmax(0,1fr) 38px;gap:8px; }
   .radio-volume input { width:100%;height:44px;min-width:0;accent-color:var(--train-accent); }
   .radio-volume output { font-size:13px;text-align:right;font-variant-numeric:tabular-nums; }
-  .train-radio-dialog .radio-spatial { display:flex;gap:12px;min-height:44px;font-size:14px; }
+  .radio-options { display:flex;gap:0 16px;flex-wrap:wrap;justify-content:space-between;margin-top:10px; }
+  .train-radio-dialog .radio-spatial { gap:8px;margin:0;font-size:14px; }
   .radio-help { font-size:13px;margin:8px 0 0; }
   [data-train-radio-link] { display:inline-flex;align-items:center;min-height:44px;font-size:13px; }
-  @media(prefers-reduced-motion:reduce) { .radio-tuner i { transition:none; } }
-  .train-objects:focus-within { position:absolute;z-index:3;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));width:auto;height:auto;margin:0;padding:6px;overflow:visible;clip:auto;clip-path:none;white-space:normal;display:grid;gap:4px;list-style:none;border:1px solid var(--train-edge);border-radius:3px;background:var(--train-surface); }
   [hidden] { display: none !important; }
   @media (max-width: 700px) {
     .train-key-hints { right:12px;bottom:calc(94px + env(safe-area-inset-bottom));gap:5px; }

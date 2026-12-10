@@ -1,6 +1,6 @@
 export default function Loader() {
   return (
-    <div className="loader" aria-hidden="true">
+    <div className="loader">
       <div className="loader__inner">
         <svg className="loader__svg" width="100" height="100" viewBox="0 0 100 100">
           <defs>

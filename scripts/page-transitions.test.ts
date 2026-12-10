@@ -12,17 +12,12 @@ test("navigation never overlays the outgoing page snapshot on the destination",(
   expect(css).not.toContain("vt-scale-out");
 });
 
-test("incoming page reveals retain client routing and the persistent music player",()=>{
+test("incoming page reveals retain client routing",()=>{
   expect(layout).toContain("<ClientRouter />");
-  expect(layout).toContain('transition:persist="spotify-player"');
-});
-
-test("the incoming reveal respects reduced motion",()=>{
-  expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*::view-transition-old\(root\),\s*::view-transition-new\(root\)\s*\{\s*animation: none;/);
 });
 
 test("the incoming view reveals along an opaque curve from the top-right corner",()=>{
-  const keyframes=css.split("@keyframes page-enter {")[1]?.split("@keyframes")[0]??"";
+  const keyframes=css.match(/^@keyframes page-enter \{([\s\S]*?)^\}/m)?.[1]??"";
   expect(keyframes).toContain("clip-path: circle(0% at 100% 0%);");
   expect(keyframes).toContain("clip-path: circle(150% at 100% 0%);");
   expect(keyframes).not.toContain("opacity:");

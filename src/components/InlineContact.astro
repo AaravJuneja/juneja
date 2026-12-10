@@ -4,10 +4,10 @@ interface Props {embedded?:boolean;}
 const {embedded=false}=Astro.props;
 ---
 
-<section id="contact" aria-labelledby="contact-title" class={embedded?"order-3 w-full":"mx-auto w-full max-w-[1280px] px-6 py-8 sm:px-10 lg:px-12"}>
+<section id="contact" class={embedded?"order-3 w-full":"mx-auto w-full max-w-[1280px] px-6 py-8 sm:px-10 lg:px-12"}>
   <div class="contact-letter">
-    <span class="contact-clip" aria-hidden="true"></span>
-    <h2 id="contact-title" tabindex="-1">leave a little hello</h2>
+    <span class="contact-clip"></span>
+    <h2>leave a little hello</h2>
     <a class="contact-email" href="mailto:aarav.juneja2044@gmail.com">aarav.juneja2044@gmail.com</a>
     <SocialLinks />
   </div>
@@ -41,6 +41,7 @@ const {embedded=false}=Astro.props;
   .contact-letter :global(a:focus-visible) { outline:2px solid var(--letter-ink);outline-offset:4px; }
   :global(:root[data-portrait]) .contact-letter { --letter-ink:#382619;--letter-rule:#765b3844;background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 3px),linear-gradient(115deg,#ded0b5,#cbb994);border-color:#e6d4b766;box-shadow:1px 3px 0 #a08b6855,0 12px 25px #0005; }
   :global(:root[data-portrait]) .contact-letter::after { border-bottom-color:#9b835d; }
+  :global(:root[data-light]) .contact-letter { box-shadow:1px 3px 0 #77648144,0 8px 18px #38274726; }
   @media(max-width:480px) {
     .contact-letter { padding-inline:20px; }
     .contact-letter h2 { font-size:20px; }

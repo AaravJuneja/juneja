@@ -9,12 +9,28 @@ const links = [
 ];
 ---
 
-<nav class="site-dock" aria-label="Main navigation">
+<nav class="site-dock">
   {links.map((link) => (
-    <a href={link.href} draggable="false" aria-label={link.label} aria-current={link.active ? "page" : undefined}>
-      {link.label === "Achievements" ? <><span class="achievements-label-long">Achievements</span><span class="achievements-label-short" aria-hidden="true">Wins</span></> : link.label}
+    <a href={link.href} draggable="false" data-active={link.active || undefined}>
+      {link.label === "Achievements" ? <><span class="achievements-label-long">Achievements</span><span class="achievements-label-short">Wins</span></> : link.label}
     </a>
   ))}
+  <button type="button" data-theme-toggle title="Light theme" hidden>
+    <svg class="theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
+    </svg>
+    <svg class="theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+    </svg>
+  </button>
 </nav>
 
 <script>
@@ -39,10 +55,11 @@ const links = [
   .site-dock::-webkit-scrollbar { display: none; }
   .site-dock { user-select:none;-webkit-user-select:none; }
   .achievements-label-short { display: none; }
-  .site-dock a { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 9px; border-radius: 999px; color: var(--color-muted-text); font: 500 13px/1 Outfit, sans-serif; white-space: nowrap; transition: background-color 150ms ease, color 150ms ease; }
-  .site-dock a:hover, .site-dock a[aria-current="page"] { background: var(--color-raised-surface); color: var(--color-text); }
-  .site-dock a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .site-dock :is(a, button) { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 9px; border-radius: 999px; color: var(--color-muted-text); font: 500 13px/1 Outfit, sans-serif; white-space: nowrap; transition: background-color 150ms ease, color 150ms ease; }
+  .site-dock :is(a, button):hover, .site-dock a[data-active] { background: var(--color-raised-surface); color: var(--color-text); }
+  .site-dock :is(a, button):focus-visible { outline-offset: -2px; }
+  .site-dock button { color: var(--color-accent); }
+  .site-dock button[hidden], button:not([data-light="true"]) .theme-moon, button[data-light="true"] .theme-sun { display: none; }
   @media (max-width: 420px) { .site-dock a { padding-inline: 6px; font-size: 12px; } }
   @media (max-width: 375px) { .site-dock { gap: 0; padding: 2px; } .achievements-label-long { display: none; } .achievements-label-short { display: inline; } }
-  @media (prefers-reduced-motion: reduce) { .site-dock a { transition: none; } }
 </style>

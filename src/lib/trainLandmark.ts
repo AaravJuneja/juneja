@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import {lowestTerrainHeight} from "./trainEnvironment";
 
-export const ISLAND_FLAG="encryptid{y0u_g0t_1t}";
+const ISLAND_FLAG = import.meta.env.PUBLIC_ENCRYPTID_FLAG?.trim() || "encryptid{y0u_g0t_1t}";
 export const ISLAND_SIGN_SIZE=[1.6,.4] as const;
 
 export interface IslandBounds {

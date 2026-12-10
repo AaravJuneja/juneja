@@ -1,11 +1,10 @@
 import {expect,test} from "bun:test";
-import {ISLAND_FLAG,ISLAND_SIGN_SIZE,islandGroundLift,islandSignPosition,islandSurfaceHeight} from "../src/lib/trainLandmark";
+import {ISLAND_SIGN_SIZE,islandGroundLift,islandSignPosition,islandSurfaceHeight} from "../src/lib/trainLandmark";
 import scene from "../public/train/scene.json";
 
 test("the hidden flag sits on a small plaque centered on the island top",()=>{
   const bounds=scene.landmarks.island;
   const position=islandSignPosition(bounds as {min:[number,number,number];max:[number,number,number]},5);
-  expect(ISLAND_FLAG).toBe("encryptid{y0u_g0t_1t}");
   expect(ISLAND_SIGN_SIZE[0]).toBeLessThan(2);
   expect(ISLAND_SIGN_SIZE[1]).toBeLessThan(.5);
   expect(position[0]).toBeCloseTo((bounds.min[0]+bounds.max[0])/2,6);

@@ -24,7 +24,6 @@ function ScrambleLink({ href, children }: { href: string; children: string }) {
   }, []);
 
   const start = () => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let iter = 0;
     if (intervalRef.current) window.clearInterval(intervalRef.current);
     intervalRef.current = window.setInterval(() => {
@@ -73,20 +72,11 @@ export default function NotFoundScatter() {
   const pointerRef = useRef({ x: -9999, y: -9999 });
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const rand = seededRandom(1337);
     const cells = cellsRef.current;
     let assembleTimer: number | null = null;
     if (!cells.length) return;
 
-    if (reduced) {
-      cells.forEach((el) => {
-        el.style.transition = "none";
-        el.style.transform = "none";
-        el.style.opacity = "1";
-      });
-      return;
-    }
 
     const scatter = cells.map(() => ({
       x: (rand() - 0.5) * 600,

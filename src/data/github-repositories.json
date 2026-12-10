@@ -1,17 +1,50 @@
 {
   "owner": "AaravJuneja",
-  "fetchedAt": "2026-11-02T23:35:24.581Z",
+  "fetchedAt": "2026-12-10T01:09:22.535Z",
   "repositories": [
     {
       "name": "juneja",
       "href": "https://github.com/AaravJuneja/juneja",
-      "description": "Aarav juneja's portfolio and ctf record",
+      "description": "portfolio i think",
       "fork": false,
       "archived": false,
-      "lastCommitAt": "2026-11-01T16:21:59Z",
+      "lastCommitAt": "2026-12-10T00:50:13Z",
       "usingPreviousCommit": false,
-      "commitHref": "https://github.com/AaravJuneja/juneja/commit/7a32ce70342fc04fe3c1dc8f213be3eb3d34768e",
+      "commitHref": "https://github.com/AaravJuneja/juneja/commit/5e7441ac61e602017b58b406a1888fd06b2b8f1e",
       "commitsHref": "https://github.com/AaravJuneja/juneja/commits/main/"
+    },
+    {
+      "name": "flagfall",
+      "href": "https://github.com/AaravJuneja/flagfall",
+      "description": "Live chess broadcasts, replay, and a cross-platform Stockfish analysis CLI.",
+      "fork": false,
+      "archived": false,
+      "lastCommitAt": "2026-12-09T02:24:15Z",
+      "usingPreviousCommit": false,
+      "commitHref": "https://github.com/AaravJuneja/flagfall/commit/7952efcd94e4bb80760b15b114defe428ec9b381",
+      "commitsHref": "https://github.com/AaravJuneja/flagfall/commits/main/"
+    },
+    {
+      "name": "fishy-server",
+      "href": "https://github.com/AaravJuneja/fishy-server",
+      "description": "An HTTP/1.1 server written in Fish shell",
+      "fork": false,
+      "archived": false,
+      "lastCommitAt": "2026-12-07T08:54:31Z",
+      "usingPreviousCommit": false,
+      "commitHref": "https://github.com/AaravJuneja/fishy-server/commit/23f9b8503e194cd2d4ddaf86bb16d61ea0d5de9c",
+      "commitsHref": "https://github.com/AaravJuneja/fishy-server/commits/main/"
+    },
+    {
+      "name": "retrace",
+      "href": "https://github.com/AaravJuneja/retrace",
+      "description": "Find the music you used to play.",
+      "fork": false,
+      "archived": false,
+      "lastCommitAt": "2026-12-07T08:02:18Z",
+      "usingPreviousCommit": false,
+      "commitHref": "https://github.com/AaravJuneja/retrace/commit/0b071f8af4c570cabf40ce524188019a5d25a0c7",
+      "commitsHref": "https://github.com/AaravJuneja/retrace/commits/main/"
     },
     {
       "name": "AaravJuneja",
@@ -19,10 +52,54 @@
       "description": null,
       "fork": false,
       "archived": false,
-      "lastCommitAt": "2026-11-01T15:53:40Z",
+      "lastCommitAt": "2026-12-04T17:13:38Z",
       "usingPreviousCommit": false,
-      "commitHref": "https://github.com/AaravJuneja/AaravJuneja/commit/e6d5d922678c2c08ee12bb4a1b8a9a4bc1111093",
+      "commitHref": "https://github.com/AaravJuneja/AaravJuneja/commit/76e41e3c0ef89b0288a796265df8f9cd30903ab7",
       "commitsHref": "https://github.com/AaravJuneja/AaravJuneja/commits/main/"
+    },
+    {
+      "name": "parser",
+      "href": "https://github.com/AaravJuneja/parser",
+      "description": "A single Bash script that parses TOML 1.1.0 and outputs JSON",
+      "fork": false,
+      "archived": false,
+      "lastCommitAt": "2026-11-27T23:18:18Z",
+      "usingPreviousCommit": false,
+      "commitHref": "https://github.com/AaravJuneja/parser/commit/678e16f4c6c572719089ce0bd44310ad27805db0",
+      "commitsHref": "https://github.com/AaravJuneja/parser/commits/master/"
+    },
+    {
+      "name": "tack",
+      "href": "https://github.com/AaravJuneja/tack",
+      "description": "Let your agents pin HTML plans, reports and mocks to your own Cloudflare. Secret links, versions, live updates, diffs.",
+      "fork": true,
+      "archived": false,
+      "lastCommitAt": "2026-11-23T12:34:31Z",
+      "usingPreviousCommit": false,
+      "commitHref": "https://github.com/AaravJuneja/tack/commit/9f79ed77ff96b93095d725afa0b66523ae50b319",
+      "commitsHref": "https://github.com/AaravJuneja/tack/commits/main/"
+    },
+    {
+      "name": "syndication",
+      "href": "https://github.com/AaravJuneja/syndication",
+      "description": "Discord ctf bot, solver toolkit, and link shortener",
+      "fork": false,
+      "archived": false,
+      "lastCommitAt": "2026-11-21T12:25:11Z",
+      "usingPreviousCommit": false,
+      "commitHref": "https://github.com/AaravJuneja/syndication/commit/49209e4427fb6155876a91e3be8449a5d8f17c4f",
+      "commitsHref": "https://github.com/AaravJuneja/syndication/commits/main/"
+    },
+    {
+      "name": "flow-travel",
+      "href": "https://github.com/AaravJuneja/flow-travel",
+      "description": "Responsive travel web experience built with TanStack Start and Turso",
+      "fork": false,
+      "archived": false,
+      "lastCommitAt": "2026-11-05T17:49:00Z",
+      "usingPreviousCommit": false,
+      "commitHref": "https://github.com/AaravJuneja/flow-travel/commit/1fbf29042ed518ae2f7afd7e6dc4ba3cb888e403",
+      "commitsHref": "https://github.com/AaravJuneja/flow-travel/commits/main/"
     },
     {
       "name": "the-last-order-options",
@@ -58,6 +135,17 @@
       "commitsHref": "https://github.com/AaravJuneja/geo-osint/commits/main/"
     },
     {
+      "name": "oplire",
+      "href": "https://github.com/AaravJuneja/oplire",
+      "description": "OpenCode Rate Limit Reset Tool | by Berke Oruc",
+      "fork": true,
+      "archived": false,
+      "lastCommitAt": "2026-10-10T09:50:35Z",
+      "usingPreviousCommit": false,
+      "commitHref": "https://github.com/AaravJuneja/oplire/commit/e58685e224345e51e1f8621e63bcca8e5cb51c1d",
+      "commitsHref": "https://github.com/AaravJuneja/oplire/commits/master/"
+    },
+    {
       "name": "github",
       "href": "https://github.com/AaravJuneja/github",
       "description": "Personal redesign of github landing pages and dashboard",
@@ -67,17 +155,6 @@
       "usingPreviousCommit": true,
       "commitHref": "https://github.com/AaravJuneja/github/commit/d30f99c2b9310dc894f88c68983e0b8e03d99242",
       "commitsHref": "https://github.com/AaravJuneja/github/commits/main/"
-    },
-    {
-      "name": "oplire",
-      "href": "https://github.com/AaravJuneja/oplire",
-      "description": "OpenCode Rate Limit Reset Tool | by Berke Oruc",
-      "fork": true,
-      "archived": false,
-      "lastCommitAt": "2026-09-24T09:21:20Z",
-      "usingPreviousCommit": false,
-      "commitHref": "https://github.com/AaravJuneja/oplire/commit/9f320f797d8ba2d0c76a6287414ef92201f39f31",
-      "commitsHref": "https://github.com/AaravJuneja/oplire/commits/master/"
     },
     {
       "name": "capstone-project",

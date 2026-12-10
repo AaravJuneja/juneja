@@ -9,7 +9,7 @@ test("both themes leave the cursor native without overriding every element",()=>
   expect(css).not.toMatch(/cursor:\s*url\(/);
   expect(css).not.toMatch(/html,\s*html\s*\*\s*\{/);
   expect(css).not.toMatch(/:root\[data-portrait\][^{]*\*\s*\{/);
-  expect(css).toMatch(/button:not\(:disabled\),\s*summary,\s*\[role="button"\]\s*\{\s*cursor: pointer;/);
+  expect(css).toMatch(/button:not\(:disabled\),\s*summary,\s*\[data-flip\]\s*\{\s*cursor: pointer;/);
 });
 
 test("the mirror artwork and train drag cursors stay intact",()=>{
