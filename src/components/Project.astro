@@ -1,0 +1,128 @@
+---
+import { projects } from '../projects';
+import Flagfall from './Flagfall.astro';
+import Weirdbin from './Weirdbin.astro';
+import Retrace from './Retrace.astro';
+import Oplire from './Oplire.astro';
+import Gnomon from './Gnomon.astro';
+import Juneja from './Juneja.astro';
+
+interface Props {
+  project: (typeof projects)[number];
+}
+
+const { project } = Astro.props;
+const Poster = {
+  flagfall: Flagfall,
+  weirdbin: Weirdbin,
+  retrace: Retrace,
+  oplire: Oplire,
+  gnomon: Gnomon,
+  juneja: Juneja,
+}[project.slug];
+---
+
+<div class:list={['project', project.slug]}>
+  <header>
+    <a class="home" href="/" aria-label="Aarav Juneja, home">
+      <svg viewBox="0 0 26 18" aria-hidden="true"><path d="M25 9H2m8-8L2 9l8 8" /></svg>
+      <span class="short">Home</span><span class="full">Aarav Juneja</span>
+    </a>
+    <nav aria-label="Projects">
+      {projects.map(({ slug, name }) => (
+        <a href={`/${slug}/`} aria-current={slug === project.slug ? 'page' : undefined}>{name}</a>
+      ))}
+    </nav>
+  </header>
+  <main>
+    <div class="poster" aria-hidden="true"><Poster /></div>
+    <div class="notes">
+      <h1>{project.name}</h1>
+      <p>{project.intro}</p>
+      <p>{project.detail}</p>
+      <div class="links">
+        <a href={project.href}>
+          {project.action}
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" /></svg>
+        </a>
+        <a href={project.source}>Source code</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<style>
+  .flagfall { --paper: #ff552e; }
+  .weirdbin { --paper: #40f5cf; }
+  .retrace { --paper: #ff79b7; }
+  .oplire { --paper: #3e35fb; color: #fff9cb; }
+  .gnomon { --paper: #ffbf1c; }
+  .juneja { --paper: var(--ink); color: var(--acid); }
+
+  .project {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--paper);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding-block: clamp(.75rem, 2vw, 2rem) 6vw;
+  }
+
+  header, nav, a, .links { display: flex; align-items: center; }
+  header { justify-content: space-between; margin-inline: 6vw; }
+  nav { display: grid; grid-template-columns: repeat(3, auto); column-gap: 4vw; font-size: .95em; }
+  a { min-height: 44px; gap: .48em; font-weight: 680; letter-spacing: -.035em; }
+  a svg { width: .82em; fill: none; stroke: currentColor; stroke-width: 2.25; }
+  .home { min-width: 44px; font-size: 1.2em; letter-spacing: -.06em; font-weight: 770; }
+  .home svg { width: 1.3em; }
+  .home .full { display: none; }
+  header a { text-decoration: none; }
+  header a:is(:hover, [aria-current]) { text-decoration: underline .12em; text-underline-offset: .24em; }
+  [aria-current] { font-weight: 850; }
+
+  main {
+    display: grid;
+    align-items: center;
+    align-content: center;
+    gap: clamp(1.5rem, 5vw, 3rem);
+    padding-top: 4vw;
+  }
+  .poster :global(svg) { display: block; width: 100%; }
+  .notes { margin-inline: 7vw; max-width: 28em; }
+  h1 { font-size: 2.25em; letter-spacing: -.072em; line-height: 1; font-weight: 790; margin: 0; }
+  p { margin: .9em 0 0; text-wrap: pretty; }
+  p:first-of-type { font-size: 1.17em; margin-top: .7em; }
+  .links { flex-wrap: wrap; gap: 0 1.3em; margin-top: 1.35em; }
+  .links a:first-child { font-weight: 800; }
+
+  @media (max-width: 23rem) {
+    nav { font-size: .88em; column-gap: 3vw; }
+    .home { font-size: 1em; }
+    .links { font-size: .9em; gap: 0 1em; }
+  }
+
+  @media (min-width: 32rem) {
+    .home .short { display: none; }
+    .home .full { display: inline; }
+  }
+
+  @media (min-width: 47rem) {
+    nav { display: flex; font-size: 1em; gap: min(2.25vw, 2em); }
+  }
+
+  @media (min-width: 49rem) and (orientation: landscape), (min-width: 58rem) {
+    main {
+      grid-template-columns: minmax(0, 1fr) 20em;
+      gap: 4vw;
+      padding: 1.5em 6vw 0 0;
+    }
+    .poster :global(svg) { max-height: 76svh; }
+    .notes { margin: 0; }
+  }
+
+  @media (max-height: 32rem) and (min-width: 49rem) {
+    .project { padding-block: .5em 1.5em; }
+    main { padding-top: .75em; }
+  }
+</style>

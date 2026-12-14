@@ -1,0 +1,64 @@
+<svg viewBox="0 0 1000 690" fill="var(--ink)" preserveAspectRatio="xMinYMid meet">
+  <defs>
+    <path id="shine" d="M0-67Q6-4 54 0Q6 4 0 67Q-6 4-54 0Q-6-4 0-67" />
+    <g id="pressing">
+      <circle r="247" stroke="var(--ink)" stroke-width="5" />
+      <g fill="none" stroke="var(--ink)" stroke-width="2.5">
+        <circle r="229" /><circle r="222" /><circle r="202" /><circle r="163" /><circle r="156" />
+      </g>
+    </g>
+    <path id="e" fill-rule="evenodd" d="M6 140C6 90 57 48 105 48C135 48 143 69 132 89Q118 117 50 137C53 166 97 158 141 114L155 132C107 204 6 211 6 140ZM53 117C102 95 110 69 98 69C86 69 64 90 53 117Z" />
+    <g id="script">
+      <path fill-rule="evenodd" d="M-18 81Q-11 29 85 6C197-22 257 27 202 82Q178 104 141 109Q160 180 234 201C400 250 623 143 866 182L812 211Q832 213 846 225C580 183 339 310 175 229Q101 193 97 122L89 123L56 195H2L67 54L121 40L97 100C190 64 180-6 67 47Q16 72 20 112Z" />
+      <use href="#e" x="185" />
+      <path d="M293 100L310 67L348 64L371 19L421 9L396 60L445 56L431 89L379 92Q325 198 406 126L417 145C363 205 272 209 330 96Z" />
+      <path d="M381 184L439 56L484 51L470 85Q515 37 545 51L517 102Q499 94 479 106Q451 121 429 181Z" />
+      <path fill-rule="evenodd" d="M499 146C510 74 591 25 627 67L634 54L681 50L641 137Q631 165 674 128L687 143C662 180 603 209 595 162C547 210 491 189 499 146ZM568 148C588 135 603 110 615 85C595 60 540 127 548 149Q553 158 568 148Z" />
+      <path d="M783 97L739 112Q757 71 746 72C720 72 674 160 727 153Q750 150 781 121L795 138Q756 194 697 184C616 171 667 53 755 48Q811 45 783 97Z" />
+      <use href="#e" x="772" />
+    </g>
+  </defs>
+  <g transform="rotate(-9 510 318)">
+    <g transform="translate(611 280)">
+      {['#5534ff', '#07aeff', '#29ffcb', '#f6ff00', '#ff5624'].map((color, i) => (
+        <g transform={`translate(${(i - 5) * 144} 0)`}>
+          <use class="record" href="#pressing" fill={color} style={`--offset:${(5 - i) * 86}px`} />
+        </g>
+      ))}
+      <g class="vinyl">
+        <circle r="250" />
+        <path fill="#4734ab" d="M-234-26A235 235 0 0 1-114-205L0 0ZM235 26A235 235 0 0 1 114 205L0 0Z" />
+        <path fill="#896aea" d="M-216-93L-198-126L0 0ZM216 93L198 126L0 0Z" />
+        <g fill="none" stroke="#7861da" stroke-width="2">
+          {[149, 158, 163, 187, 209, 214, 220, 235].map(r => <circle r={r} />)}
+        </g>
+        <circle r="116" fill="#ff5624" />
+        <path d="M-116 0A116 116 0 0 1 116 0Z" fill="#fff389" />
+        <path d="M-106 0A106 106 0 0 0 106 0Z" fill="#ff2b63" />
+        <path d="M-88 0L-14-49V49ZM12 0L86-49V49Z" />
+        <circle r="9" fill="var(--paper)" />
+      </g>
+    </g>
+    <use href="#shine" x="437" y="156" fill="#fffed7" />
+    <use href="#shine" transform="translate(868 203) scale(.77)" />
+    <use href="#shine" transform="translate(917 145) scale(.38)" />
+    <g transform="translate(43 365) scale(.965 1)">
+      <g class="name" stroke-linejoin="round">
+        <use href="#script" x="-4" y="14" fill="#432aff" stroke="var(--ink)" stroke-width="28" />
+        <use href="#script" stroke="var(--ink)" stroke-width="27" />
+        <use href="#script" fill="#fff9c1" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .record { animation: fan .7s cubic-bezier(.2,.77,.16,1); }
+    .vinyl { animation: rewind .8s cubic-bezier(.14,.7,.26,1); }
+    .name { animation: pull .62s cubic-bezier(.14,.7,.26,1); }
+  }
+  @keyframes fan { from { transform: translateX(var(--offset)); } }
+  @keyframes rewind { from { transform: rotate(235deg); } }
+  @keyframes pull { from { transform: translateX(300px); } }
+</style>

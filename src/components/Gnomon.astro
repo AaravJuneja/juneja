@@ -1,0 +1,64 @@
+<svg viewBox="0 0 1000 690" fill="var(--ink)" preserveAspectRatio="xMinYMid meet">
+  <defs>
+    <clipPath id="horizon"><circle cx="592" cy="263" r="252" /></clipPath>
+    <path id="star" d="M0-45L5-6L35 0L5 6L0 45L-5 6L-35 0L-5-6Z" />
+    <path id="n" d="M0 0H66L119 120V30Q119 9 99 8V0H149V8Q129 9 129 30V189H89L31 55V158Q31 180 51 181V189H0V181Q21 180 21 158V32Q13 10 0 8Z" />
+    <path id="o" fill-rule="evenodd" d="M72-3C169-3 169 192 72 192C-25 192-25-3 72-3ZM72 6C46 6 48 54 48 95S46 183 72 183S96 136 96 95S98 6 72 6Z" />
+    <g id="gnomon">
+      <path d="M139 0V71H131Q114 6 80 6C50 6 51 50 51 94S48 183 76 183Q91 183 92 159V115H76V106H151V115H140V189H132L121 175Q101 192 72 192C-27 192-20-3 77-3Q97-3 114 8Q125 16 131 0Z" />
+      <use href="#n" x="151" /><use href="#o" x="302" />
+      <path d="M449 0H519L548 109L575 0H641V8H628V181H641V189H564V181H578V29L536 189H519L476 31V159Q476 180 495 181V189H448V181Q466 180 466 159V8H449Z" />
+      <use href="#o" x="646" /><use href="#n" x="791" />
+    </g>
+  </defs>
+  <g transform="translate(0 66) skewY(-4)">
+    <g clip-path="url(#horizon)">
+      <g class="sun">
+        <circle cx="592" cy="263" r="252" fill="#ff401b" />
+        <path fill="#fe2462" d="M320 172H857V188H320ZM320 201H857V225H320ZM320 236H857V269H320ZM320 281H857V458H320Z" />
+        <path fill="var(--paper)" d="M320 229H857V232H320ZM320 270H857V277H320ZM320 310H857V324H320Z" />
+      </g>
+    </g>
+    <path d="M0 315L331 311L142 322ZM37 286L392 280L300 292ZM824 231L991 227L894 237Z" fill="#ff401b" />
+    <use href="#star" transform="translate(862 133) scale(.83)" />
+    <use href="#star" transform="translate(905 91) scale(.36)" />
+    <use href="#star" transform="translate(215 195) scale(.53)" />
+    <g transform="translate(503 341) scale(1 .27)">
+      <circle r="422" cy="76" />
+      <circle r="422" cy="47" fill="#5e30dc" />
+      <circle r="423" />
+      <circle r="399" fill="#fff4be" />
+      <g fill="none" stroke="var(--ink)" stroke-width="8">
+        <circle r="311" /><circle r="299" />
+      </g>
+      {Array.from({ length: 72 }, (_, i) => (
+        <path transform={`rotate(${i * 5})`} d={i % 3 === 0 ? 'M-10-400H10L0-258Z' : 'M-4-400H4V-353H-4Z'} />
+      ))}
+      <g class="shadow">
+        <path d="M-105-92L-810-240L-680-120L-64 81Z" fill="#5e30dc" />
+        <path d="M88-54L-800 19L-706 160L-92 122Z" />
+      </g>
+      <circle r="136" />
+      <circle r="103" fill="#ff401b" />
+    </g>
+    <path d="M254 339L539 29L557 32L609 343L536 363Z" />
+    <path d="M539 29L536 352L581 338Z" fill="#fff4be" />
+    <path d="M303 325L508 88L496 158Z" fill="#5e30dc" />
+    <use href="#star" transform="translate(540 33) scale(.64)" fill="#fff4be" />
+    <g transform="translate(58 419) skewX(-5) scale(.95 1)">
+      <use href="#gnomon" x="-10" y="9" fill="#ff401b" stroke="var(--paper)" stroke-width="15" />
+      <use href="#gnomon" x="-10" y="9" fill="#ff401b" />
+      <use href="#gnomon" stroke="var(--paper)" stroke-width="7" />
+      <use href="#gnomon" />
+    </g>
+  </g>
+</svg>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .shadow { animation: sweep .92s cubic-bezier(.17,.8,.16,1); }
+    .sun { animation: rise .8s cubic-bezier(.17,.8,.16,1); }
+  }
+  @keyframes sweep { from { transform: rotate(108deg); } }
+  @keyframes rise { from { transform: translateY(305px); } }
+</style>

@@ -1,0 +1,68 @@
+<svg viewBox="0 0 1000 690" fill="var(--ink)" preserveAspectRatio="xMinYMid meet">
+  <defs>
+    <pattern id="check" width="156" height="156" patternUnits="userSpaceOnUse">
+      <path d="M0 0h78v78H0zM78 78h78v78H78z" />
+    </pattern>
+    <path id="knight" d="M327 319Q334 254 389 184L337 195Q377 138 458 108L380 114Q449 51 585 36L526 19Q596 8 652 22L698-21L697 27L730 5L753 60L792 91L794 113L897 203L890 234L843 273L807 269L771 237L720 224L679 187Q613 246 650 319Z" />
+    <path id="f" d="M0 0H107V42H45V67H97V106H45V166H0Z" />
+    <path id="l" d="M0 0H45V123H89V166H0Z" />
+    <path id="a" fill-rule="evenodd" d="M0 166L25 0H96L121 166H75L72 137H49L46 166ZM52 101H69L61 33Z" />
+    <g id="title">
+      <use href="#f" /><use href="#l" x="113" /><use href="#a" x="206" />
+      <path d="M332 28L360 0H424L451 27V58H406V40H377V126H406V105H390V72H451V139L424 166H359L332 139Z" />
+      <use href="#f" x="459" /><use href="#a" x="554" />
+      <use href="#l" x="681" /><use href="#l" x="777" />
+    </g>
+    <clipPath id="upper"><path d="M-10-5H890V74H-10Z" /></clipPath>
+    <clipPath id="lower"><path d="M-10 73H890V175H-10Z" /></clipPath>
+    <g id="print">
+      <use href="#title" x="8" clip-path="url(#upper)" />
+      <use href="#title" clip-path="url(#lower)" />
+    </g>
+  </defs>
+  <g transform="translate(0 129) skewY(-7)">
+    <g class="board">
+      <g transform="translate(-12 34) skewX(-27)">
+        <path fill="#ffefaf" d="M156 0H702V312H234V234H78V156H0V78H156Z" />
+        <path fill="url(#check)" d="M0 0H702V312H78V234H0Z" />
+      </g>
+      <path d="M-12 45L168 34L142 63ZM-16 212L243 198L98 218ZM-20 311L265 278L243 305Z" />
+      <path fill="var(--paper)" d="M-20 85L316 71L-10 107ZM-20 227L384 215L278 225L-10 245Z" />
+    </g>
+    <g class="piece">
+      <use href="#knight" x="-121" fill="#3338fa" />
+      <use href="#knight" x="-62" fill="#00fada" />
+      <path fill="#00fada" d="M418 87L-10 160L340 137L75 183L382 172L145 281L401 225Z" />
+      <use href="#knight" />
+      <path fill="#ffefaf" d="M375 295Q418 181 591 96L546 102L652 46L681 18L678 55L715 43L773 103L772 125L876 211L870 228L845 248L811 224L849 232L770 211L702 173L655 100L666 160Q592 202 548 290Z" />
+      <path d="M393 313Q479 210 619 169Q518 230 489 287L581 246L563 312ZM603 89L726 55L689 73L756 102L723 131L684 107L732 166L642 96Z" />
+      <path fill="var(--paper)" d="M682 89L741 105L719 117ZM786 139L852 207L790 171Z" />
+      <path d="M818 201L847 205L857 217L831 212ZM743 130L781 124L810 171Z" />
+      <path fill="#00fada" d="M698 96L728 105L716 109Z" />
+      <path d="M220 298L553 276L374 296ZM274 331L571 317L684 325L704 359H241Z" />
+      <path fill="var(--paper)" d="M313 317H672L676 326L298 324Z" />
+      <path fill="#ffefaf" d="M443 334L650 330L670 348H626L642 340Z" />
+    </g>
+    <g transform="translate(85 373) skewX(-12)">
+      <g class="name">
+        <use href="#print" x="-13" y="14" fill="#3338fa" />
+        <use href="#print" x="-6" y="7" fill="#ffefaf" />
+        <use href="#print" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .piece { animation: jump .55s cubic-bezier(.17,.8,.22,1); }
+    .board { animation: streak .66s cubic-bezier(.2,.73,.22,1); }
+    .name { animation: lock .56s cubic-bezier(.17,.8,.22,1); }
+  }
+  @keyframes jump {
+    from { transform: translate(-390px, 34px); }
+    62% { transform: translate(9px, -18px); }
+  }
+  @keyframes streak { from { transform: translateX(-530px); } }
+  @keyframes lock { from { transform: translateX(300px); } }
+</style>

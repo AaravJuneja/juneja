@@ -1,76 +1,43 @@
 ---
 import Afterburn from '../components/Afterburn.astro';
-
-const projects = [
-  { name: 'Flagfall', description: 'Live chess with Stockfish', href: 'https://chess.squeakyfiddlepro.me/' },
-  { name: 'Weirdbin', description: 'Search the old web', href: 'https://weirdbin.squeakyfiddlepro.me/' },
-  { name: 'Retrace', description: 'Forgotten Spotify favorites', href: 'https://retrace.squeakyfiddlepro.me/' },
-];
+import Page from '../layouts/Page.astro';
+import { projects } from '../projects';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="I’m Aarav Juneja, a student building small things for the web. Try Flagfall, Weirdbin and Retrace." />
-    <title>Aarav Juneja</title>
-    <link rel="icon" href="/cat.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-  </head>
-  <body>
-    <main>
-      <Afterburn />
-      <div class="profile">
-        <h1>Aarav Juneja</h1>
-        <p class="intro">I’m a student building small tools for the web.</p>
-        <nav aria-label="Projects">
-          {projects.map(({ name, description, href }) => (
-            <a href={href}>
-              <strong>{name}</strong>
-              <span>{description}</span>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="2" />
-              </svg>
-            </a>
-          ))}
-        </nav>
-        <footer>
-          <a href="https://github.com/AaravJuneja">GitHub</a>
-          <a href="mailto:aarav.juneja2044@gmail.com">Email</a>
-          <details>
-            <summary>CTFs &amp; events <span aria-hidden="true"></span></summary>
-            <p>
-              In 2025, my team Syndication ranked 12th in India on CTFtime. After I joined 0bscuri7y in 2026,
-              we had about ten top-10 finishes.
-              <a href="https://docs.google.com/document/d/1EWPBp5jAFdAaeyJDXRXQryzdSLJNYiPD7Z_OqGqSItA/edit">See the full CTF results</a>.
-            </p>
-          </details>
-        </footer>
-      </div>
-    </main>
-  </body>
-</html>
+<Page title="Aarav Juneja" description="I’m Aarav Juneja, a student building small tools for the web. Explore my projects, open source contributions and CTF results.">
+  <main>
+    <Afterburn />
+    <div class="profile">
+      <h1>Aarav Juneja</h1>
+      <p class="intro">I’m a student building small tools for the web.</p>
+      <nav aria-label="Projects">
+        {projects.map(({ name, description, slug }) => (
+          <a href={`/${slug}/`}>
+            <strong>{name}</strong>
+            <span>{description}</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M1 8H15M8 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </a>
+        ))}
+      </nav>
+      <footer>
+        <a href="https://github.com/AaravJuneja">GitHub</a>
+        <a href="mailto:aarav.juneja2044@gmail.com">Email</a>
+        <details>
+          <summary>CTFs &amp; events <span aria-hidden="true"></span></summary>
+          <p>
+            In 2025, my team Syndication ranked 12th in India on CTFtime. After I joined 0bscuri7y in 2026,
+            we had about ten top-10 finishes.
+            <a href="https://docs.google.com/document/d/1EWPBp5jAFdAaeyJDXRXQryzdSLJNYiPD7Z_OqGqSItA/edit">See the full CTF results</a>.
+          </p>
+        </details>
+      </footer>
+    </div>
+  </main>
+</Page>
 
 <style>
-  @font-face {
-    font-family: 'DM Sans';
-    src: url('/fonts/dm.woff2') format('woff2');
-    font-weight: 400 900;
-    font-display: swap;
-  }
-
-  body {
-    --acid: #f6ff00;
-    --ink: #120c20;
-    margin: 0;
-    background: var(--acid);
-    color: var(--ink);
-    font: 480 clamp(1rem, 1.24vw, 1.5rem)/1.45 'DM Sans', Arial, sans-serif;
-    letter-spacing: -.025em;
-    -webkit-font-smoothing: antialiased;
-  }
-
   main {
     min-height: 100vh;
     min-height: 100svh;
@@ -98,8 +65,6 @@ const projects = [
   main:has(:checked) { color: var(--acid); transition-delay: .54s; }
   main:has(:checked)::before { clip-path: polygon(0 0, 122% 0, 100% 100%, 0 100%); }
 
-  ::selection { color: var(--ink); background: #00fada; }
-
   h1 {
     margin: 0;
     font-size: 2.25em;
@@ -115,15 +80,6 @@ const projects = [
     text-wrap: pretty;
   }
 
-  a {
-    color: inherit;
-    text-decoration-thickness: .07em;
-    text-underline-offset: .17em;
-  }
-
-  :is(a, summary):focus-visible { outline: 2px solid; outline-offset: 4px; }
-  a:hover { text-decoration-thickness: .15em; }
-
   nav { margin-block: 1.9em 1.4em; }
 
   nav a {
@@ -137,7 +93,7 @@ const projects = [
   strong { font-weight: 780; letter-spacing: -.04em; }
   nav span { font-size: .95em; }
   nav svg { width: .85em; transition: transform .18s; }
-  nav a:is(:hover, :focus-visible) svg { transform: translate(15%, -15%); }
+  nav a:is(:hover, :focus-visible) svg { transform: translateX(20%); }
   nav a:is(:hover, :focus-visible) strong { text-decoration: underline; }
 
   footer > a, summary { display: flex; align-items: center; min-height: 44px; font-weight: 680; }
@@ -162,9 +118,25 @@ const projects = [
     h1 { font-size: 2em; }
     .intro { font-size: 1.1em; }
     nav { margin-block: 1.25em .8em; }
+
+    @media (min-width: 40rem) {
+      .profile {
+        max-width: none;
+        display: grid;
+        grid-template-columns: 1fr minmax(19em, 1.2fr);
+        column-gap: 4vw;
+      }
+
+      h1 { align-self: end; }
+      .intro { text-wrap: balance; }
+      nav { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+      footer { display: flex; flex-wrap: wrap; align-self: start; }
+      details { width: 100%; }
+      summary { margin-left: 0; }
+    }
   }
 
-  @media (min-width: 45rem) and (max-height: 30rem) {
+  @media (min-width: 45rem) and (max-height: 34rem) {
     main { padding-block: 1rem; }
     h1 { font-size: 1.8em; }
     .intro { font-size: 1em; }

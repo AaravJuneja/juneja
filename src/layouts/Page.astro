@@ -1,0 +1,60 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" href="/cat.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: Archivo;
+    src: url('/fonts/archivo.woff2') format('woff2');
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'DM Sans';
+    src: url('/fonts/dm.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+  }
+
+  body {
+    --acid: #f6ff00;
+    --ink: #120c20;
+    margin: 0;
+    background: var(--acid);
+    color: var(--ink);
+    font: 480 clamp(1rem, 1.24vw, 1.5rem)/1.45 'DM Sans', Arial, sans-serif;
+    letter-spacing: -.025em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { color: var(--ink); background: #00fada; }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: .07em;
+    text-underline-offset: .17em;
+  }
+
+  :is(a, summary):focus-visible { outline: 2px solid; outline-offset: 4px; }
+  a:hover { text-decoration-thickness: .15em; }
+</style>

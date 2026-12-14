@@ -1,0 +1,63 @@
+<svg viewBox="0 0 1000 690" fill="var(--ink)" preserveAspectRatio="xMinYMid meet">
+  <defs>
+    <g id="plug">
+      <path fill="currentColor" d="M0 130H58L86 105H181V91H253L270 107V270L253 285H181V271H86L58 246H0Z" />
+      <path fill="#fff9cb" d="M10 145H70L96 120H170V144H95L74 160H10ZM212 105H246L256 115V138H212Z" />
+      <path d="M-8 122H54L82 97H173V83H257L278 104V273L257 293H173V279H82L54 254H-8ZM9 139V237H60L89 262H173V114H89L60 139ZM190 100V276H250L262 266V111L251 100Z" fill-rule="evenodd" />
+      <path d="M10 206H174V249H94L65 225H10ZM190 209H262V254H190ZM-2 130H30V246H-2ZM43 130H54V246H43Z" />
+      <path d="M104 103H116V276H104ZM132 103H144V276H132Z" />
+      <path fill="currentColor" d="M200 216H246V227H200ZM151 215H168V225H151Z" />
+    </g>
+    <path id="oplire" fill-rule="evenodd" d="M0 34L36 0H154V127L117 162H0ZM57 53V116H86L97 105V46H64ZM164 0H314V83L283 113H221V162H164ZM221 39V75H248L257 66V39ZM323 0H380V115H453L423 162H323ZM462 0H519V162H462ZM529 0H682V74L655 99L687 162H625L598 111H586V162H529ZM586 39V73H615L626 62V39ZM695 0H845V44H752V60H834L808 101H752V118H845V162H695Z" />
+    <clipPath id="cuts"><path d="M-5 69H850V76H-5ZM-5 83H850V87H-5Z" /></clipPath>
+  </defs>
+
+  <g transform="translate(0 128) skewY(-7)">
+    <g class="socket">
+      <path d="M807 189C992 189 982 379 791 379H690" fill="none" stroke="var(--ink)" stroke-width="108" />
+      <path d="M807 189C992 189 982 379 791 379H690" fill="none" stroke="#ff2a7c" stroke-width="78" />
+      <path d="M811 168C983 168 964 397 804 397" fill="none" stroke="#ffa68c" stroke-width="16" />
+      <path d="M812 199C937 199 930 360 785 360H692" fill="none" stroke="#8f155d" stroke-width="17" />
+      <g transform="translate(857 0) scale(-1 1)" color="#ff2a7c">
+        <use href="#plug" />
+        <path d="M267 101H295V275H267Z" />
+        <path fill="#ff80af" d="M270 120H285V159H270Z" />
+      </g>
+    </g>
+    <g class="pin">
+      <path d="M-20 135H184V242H-20Z" />
+      <path fill="var(--acid)" d="M-20 150H178V227H-20Z" />
+      <path fill="#fff9cb" d="M-20 158H175V172H-20Z" />
+      <path fill="#ff831d" d="M-20 199H175V225H-20Z" />
+      <path d="M-20 204L185 195V216Z" />
+      <path stroke="var(--ink)" stroke-width="13" fill="#fff9cb" d="M410 120H542L556 133V146L542 160H410ZM410 218H542L556 232V245L542 258H410Z" />
+      <path d="M427 144H544L538 154H427ZM427 242H544L538 252H427Z" fill="#ff831d" />
+      <use href="#plug" x="164" color="var(--acid)" />
+    </g>
+    <g class="charge">
+      <path fill="var(--acid)" d="M491 166L371 7L504 111L505-28L539 106L648-3L578 133L794 46L597 163L800 196L581 209L681 323L546 236L544 365L505 245L390 343L448 230L261 295L439 189L237 165Z" />
+      <path fill="#fff9cb" d="M505 148L468 95L523 140L582 83L552 153L655 121L574 184L673 194L549 205L590 242L514 210L469 259L477 206L375 233L470 179L424 174Z" />
+      <path d="M553 119L515 176H546L460 261L493 196H462Z" />
+    </g>
+    <g transform="translate(99 371) skewX(-13)">
+      <g class="name">
+        <use href="#oplire" x="-14" y="16" fill="#ff2a7c" stroke="var(--ink)" stroke-width="10" />
+        <use href="#oplire" stroke="var(--ink)" stroke-width="14" />
+        <use href="#oplire" fill="#fff9cb" />
+        <use href="#oplire" clip-path="url(#cuts)" fill="var(--ink)" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .pin { animation: connect .48s cubic-bezier(.66,0,.13,1); }
+    .socket { animation: connect .48s cubic-bezier(.66,0,.13,1); --start: 312px; }
+    .charge { animation: contact .44s .24s both; transform-origin: 520px 180px; }
+    .name { animation: align .28s .27s steps(3); }
+  }
+  @keyframes connect { from { transform: translateX(var(--start, -320px)); } }
+  @keyframes contact { from { transform: scale(0); } 55% { transform: scale(1.08); } }
+  @keyframes align { 28% { transform: translateX(-16px); } 64% { transform: translateX(6px); } }
+</style>

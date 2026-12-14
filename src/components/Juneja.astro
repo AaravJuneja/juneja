@@ -1,0 +1,49 @@
+---
+const trail = ['#ff237d', '#de14d9', '#9230ff', '#3043ff', '#00aeff', '#00fada', '#53ff39'];
+---
+
+<svg viewBox="0 0 1000 690" fill="var(--acid)" preserveAspectRatio="xMinYMid meet">
+  <defs>
+    <g id="head">
+      <path d="M389 152L332 1L487 71L536 63L501 35L629 58L594 31L683 53L819-27L805 132L853 143L824 167L866 183L811 199L827 223L774 235L736 279L616 330L515 306L474 277L374 249L394 227L313 214L370 185L334 157Z" />
+      <path d="M406 171L-44 143L370 154ZM392 204L70 227L384 185ZM455 250L-73 345L390 245Z" />
+    </g>
+    <text id="word" x="38" y="550" textLength="912" lengthAdjust="spacingAndGlyphs">JUNEJA</text>
+  </defs>
+  <g transform="translate(0 132) scale(1 .93) skewY(-7.5)">
+    {trail.map((color, i) => (
+      <g transform={`translate(${(i - 7) * 71} ${(7 - i) * 4})`}>
+        <use href="#head" fill={color} stroke="var(--ink)" stroke-width="3" class="ghost" style={`--i:${7 - i}`} />
+      </g>
+    ))}
+    <g class="face">
+      <use href="#head" stroke="var(--ink)" stroke-width="6" />
+      <path fill="var(--ink)" d="M363 35L461 91L410 137ZM784 119L736 77L797 15ZM386 146L519 121L578 157L531 99L565 116L567 85L616 182L646 149L647 108L675 139L759 114L802 152L736 223L684 226L657 251L615 232L547 230L477 206L433 168Z" />
+      <path d="M468 151L582 181L593 207L545 203ZM686 175L775 137L727 196L681 200Z" />
+      <path fill="var(--ink)" d="M551 162L566 173L565 205L555 188ZM705 153L718 160L709 197L704 184ZM620 249L679 243L659 270ZM612 278L657 267L693 273L655 280Z" />
+      <path fill="#ff237d" d="M457 71L410 214L497 197L411 311L446 219L375 227Z" />
+      <path fill="var(--ink)" d="M427 206L552 243L406 218ZM380 257L547 253L401 271ZM708 232L833 192L821 214ZM720 241L812 233L787 250Z" />
+      <path d="M779 222L975 166L830 223ZM756 253L946 267L772 271ZM471 258L205 323L480 273Z" />
+      <path fill="#ff237d" d="M487 296L611 333L731 294L722 319L612 354L496 319Z" />
+    </g>
+    <g transform="translate(98 0) skewX(-10)">
+      {trail.map((color, i) => (
+        <g transform={`translate(${(i - 7) * 4} ${(7 - i) * 5})`}>
+          <use class="name" href="#word" fill={color} style={`--i:${7 - i}`} />
+        </g>
+      ))}
+      <use class="name" href="#word" stroke="var(--ink)" stroke-width="6" paint-order="stroke" />
+    </g>
+  </g>
+</svg>
+
+<style>
+  text { font: 270px Archivo, sans-serif; letter-spacing: -.012em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ghost, .face, .name {
+      animation: rush .61s cubic-bezier(.12,.73,.23,1) calc(var(--i, 0) * .03s) both;
+    }
+    .name { --start: 630px; }
+  }
+  @keyframes rush { from { transform: translateX(var(--start, -770px)); } }
+</style>
