@@ -1,5 +1,6 @@
 ---
 import Afterburn from '../components/Afterburn.astro';
+import ContactLinks from '../components/ContactLinks.astro';
 import Page from '../layouts/Page.astro';
 import { projects } from '../projects';
 ---
@@ -27,18 +28,14 @@ import { projects } from '../projects';
         </details>
         <details name="channel">
           <summary>CTFs &amp; events</summary>
-          <p>
-            In 2025, my team Syndication ranked 12th in India on CTFtime. After I joined 0bscuri7y in 2026,
-            we had about ten top-10 finishes.
-            <a href="https://docs.google.com/document/d/1EWPBp5jAFdAaeyJDXRXQryzdSLJNYiPD7Z_OqGqSItA/edit">See the full CTF results</a>.
-          </p>
+          <div class="results">
+            <p>I played CTFs with Syndication and later 0bscuri7y.</p>
+            <a href="https://docs.google.com/document/d/1EWPBp5jAFdAaeyJDXRXQryzdSLJNYiPD7Z_OqGqSItA/edit">See the full CTF results</a>
+          </div>
         </details>
         <details name="channel">
           <summary>Contact</summary>
-          <div class="contact">
-            <a href="https://github.com/AaravJuneja">GitHub</a>
-            <a href="mailto:aarav.juneja2044@gmail.com">Email</a>
-          </div>
+          <ContactLinks />
         </details>
       </div>
     </div>
@@ -135,9 +132,9 @@ import { projects } from '../projects';
     }
   }
 
-  details p { margin: 0; padding: .45em 0 .85em; text-wrap: pretty; }
-  .contact { display: flex; gap: 1.4em; font-weight: 680; }
-  .contact a { display: flex; align-items: center; min-height: 44px; }
+  .results { padding: .45em 0 .85em; }
+  .results p { margin: 0 0 .65em; text-wrap: pretty; }
+  .results a { font-weight: 700; }
 
   nav a {
     display: grid;
@@ -164,7 +161,7 @@ import { projects } from '../projects';
   nav a:is(:hover, :focus-visible) strong { text-decoration: underline; }
 
   details:is([open], :hover, :has(:focus-visible)) summary { animation: echo .25s ease-out; }
-  details:is([open], :hover, :has(:focus-visible)) :is(nav a, p, .contact) {
+  details:is([open], :hover, :has(:focus-visible)) :is(nav a, .results) {
     animation: arrive .18s ease-out calc(var(--i, 0) * 12ms) backwards;
   }
   @keyframes echo {
