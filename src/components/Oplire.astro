@@ -51,12 +51,10 @@
 </svg>
 
 <style>
-  @media (prefers-reduced-motion: no-preference) {
-    .pin { animation: connect .48s cubic-bezier(.66,0,.13,1); }
-    .socket { animation: connect .48s cubic-bezier(.66,0,.13,1); --start: 312px; }
-    .charge { animation: contact .44s .24s both; transform-origin: 520px 180px; }
-    .name { animation: align .28s .27s steps(3); }
-  }
+  .pin { animation: connect .48s cubic-bezier(.66,0,.13,1); }
+  .socket { animation: connect .48s cubic-bezier(.66,0,.13,1); --start: 312px; }
+  .charge { animation: contact .44s .24s both; transform-origin: 520px 180px; }
+  .name { animation: align .28s .27s steps(3); }
   @keyframes connect { from { transform: translateX(var(--start, -320px)); } }
   @keyframes contact { from { transform: scale(0); } 55% { transform: scale(1.08); } }
   @keyframes align { 28% { transform: translateX(-16px); } 64% { transform: translateX(6px); } }

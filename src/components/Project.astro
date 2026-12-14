@@ -22,7 +22,7 @@ const Poster = {
 }[project.slug];
 ---
 
-<div class:list={['project', project.slug]}>
+<div class:list={['project', project.slug]} style={{ '--paper': project.paper }}>
   <header>
     <a class="home" href="/" aria-label="Aarav Juneja, home">
       <svg viewBox="0 0 26 18" aria-hidden="true"><path d="M25 9H2m8-8L2 9l8 8" /></svg>
@@ -52,12 +52,8 @@ const Poster = {
 </div>
 
 <style>
-  .flagfall { --paper: #ff552e; }
-  .weirdbin { --paper: #40f5cf; }
-  .retrace { --paper: #ff79b7; }
-  .oplire { --paper: #3e35fb; color: #fff9cb; }
-  .gnomon { --paper: #ffbf1c; }
-  .juneja { --paper: var(--ink); color: var(--acid); }
+  .oplire { color: #fff9cb; }
+  .juneja { color: var(--acid); }
 
   .project {
     box-sizing: border-box;

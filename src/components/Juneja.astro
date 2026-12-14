@@ -39,11 +39,9 @@ const trail = ['#ff237d', '#de14d9', '#9230ff', '#3043ff', '#00aeff', '#00fada',
 
 <style>
   text { font: 270px Archivo, sans-serif; letter-spacing: -.012em; }
-  @media (prefers-reduced-motion: no-preference) {
-    .ghost, .face, .name {
-      animation: rush .61s cubic-bezier(.12,.73,.23,1) calc(var(--i, 0) * .03s) both;
-    }
-    .name { --start: 630px; }
+  .ghost, .face, .name {
+    animation: rush .61s cubic-bezier(.12,.73,.23,1) calc(var(--i, 0) * .03s) both;
   }
+  .name { --start: 630px; }
   @keyframes rush { from { transform: translateX(var(--start, -770px)); } }
 </style>

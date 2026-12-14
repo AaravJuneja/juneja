@@ -53,11 +53,9 @@
 </svg>
 
 <style>
-  @media (prefers-reduced-motion: no-preference) {
-    .record { animation: fan .7s cubic-bezier(.2,.77,.16,1); }
-    .vinyl { animation: rewind .8s cubic-bezier(.14,.7,.26,1); }
-    .name { animation: pull .62s cubic-bezier(.14,.7,.26,1); }
-  }
+  .record { animation: fan .7s cubic-bezier(.2,.77,.16,1); }
+  .vinyl { animation: rewind .8s cubic-bezier(.14,.7,.26,1); }
+  .name { animation: pull .62s cubic-bezier(.14,.7,.26,1); }
   @keyframes fan { from { transform: translateX(var(--offset)); } }
   @keyframes rewind { from { transform: rotate(235deg); } }
   @keyframes pull { from { transform: translateX(300px); } }

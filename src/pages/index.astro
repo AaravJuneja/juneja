@@ -10,29 +10,37 @@ import { projects } from '../projects';
     <div class="profile">
       <h1>Aarav Juneja</h1>
       <p class="intro">I’m a student building small tools for the web.</p>
-      <nav aria-label="Projects">
-        {projects.map(({ name, description, slug }) => (
-          <a href={`/${slug}/`}>
-            <strong>{name}</strong>
-            <span>{description}</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M1 8H15M8 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />
-            </svg>
-          </a>
-        ))}
-      </nav>
-      <footer>
-        <a href="https://github.com/AaravJuneja">GitHub</a>
-        <a href="mailto:aarav.juneja2044@gmail.com">Email</a>
-        <details>
-          <summary>CTFs &amp; events <span aria-hidden="true"></span></summary>
+      <div class="channels">
+        <details name="channel">
+          <summary>Projects</summary>
+          <nav aria-label="Projects">
+            {projects.map(({ name, description, slug, paper }, index) => (
+              <a href={`/${slug}/`} style={{ '--paper': paper, '--i': index }}>
+                <strong>{name}</strong>
+                <span>{description}</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M1 8H15M8 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </a>
+            ))}
+          </nav>
+        </details>
+        <details name="channel">
+          <summary>CTFs &amp; events</summary>
           <p>
             In 2025, my team Syndication ranked 12th in India on CTFtime. After I joined 0bscuri7y in 2026,
             we had about ten top-10 finishes.
             <a href="https://docs.google.com/document/d/1EWPBp5jAFdAaeyJDXRXQryzdSLJNYiPD7Z_OqGqSItA/edit">See the full CTF results</a>.
           </p>
         </details>
-      </footer>
+        <details name="channel">
+          <summary>Contact</summary>
+          <div class="contact">
+            <a href="https://github.com/AaravJuneja">GitHub</a>
+            <a href="mailto:aarav.juneja2044@gmail.com">Email</a>
+          </div>
+        </details>
+      </div>
     </div>
   </main>
 </Page>
@@ -54,7 +62,7 @@ import { projects } from '../projects';
 
   main::before {
     content: '';
-    position: absolute;
+    position: fixed;
     inset: 0;
     z-index: -1;
     background: var(--ink);
@@ -77,33 +85,94 @@ import { projects } from '../projects';
     margin: .7em 0 0;
     max-width: 29ch;
     font-size: 1.15em;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
-  nav { margin-block: 1.9em 1.4em; }
+  .channels {
+    --row: max(46px, 2.75em);
+    margin-top: 1.55em;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    min-height: var(--row);
+    cursor: pointer;
+    font-weight: 770;
+    letter-spacing: -.045em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: '';
+    width: 1.4em;
+    height: .82em;
+    background: currentColor;
+    clip-path: polygon(0 100%, 11% 0, 50% 50%, 0 100%, 46% 100%, 57% 0, 96% 50%, 46% 100%);
+    margin-right: .7em;
+    opacity: 0;
+  }
+
+  .channels:not(:has([open], :focus-visible)) details:first-child summary::before { opacity: 1; }
+  details[open] summary::before { opacity: 1; transform: rotate(90deg); }
+
+  .channels:not(:has([open])) details:focus-within:not(:has(summary:focus:not(:focus-visible))) {
+    &::details-content { content-visibility: visible; }
+    summary::before { opacity: 1; transform: rotate(90deg); }
+  }
+
+  @media (hover: hover) {
+    .channels { height: calc(3 * var(--row)); }
+    .profile { position: relative; top: clamp(-4em, 50svh - 26em, 0px); }
+    .channels:not(:has([open], :focus-visible)) {
+      &:has(details:hover) details:not(:hover) summary::before { opacity: 0; }
+      details:hover:not(:has(summary:focus)) {
+        &::details-content { content-visibility: visible; }
+        summary::before { opacity: 1; transform: rotate(90deg); }
+      }
+    }
+  }
+
+  details p { margin: 0; padding: .45em 0 .85em; text-wrap: pretty; }
+  .contact { display: flex; gap: 1.4em; font-weight: 680; }
+  .contact a { display: flex; align-items: center; min-height: 44px; }
 
   nav a {
     display: grid;
-    grid-template-columns: 5.4em 1fr auto;
+    grid-template-columns: 1.35em 5.1em 1fr auto;
     align-items: center;
     min-height: max(44px, 2.6em);
     text-decoration: none;
   }
 
+  nav a::before {
+    content: '';
+    width: .58em;
+    height: .94em;
+    background: var(--paper);
+    transform: skew(-16deg);
+    margin-left: .15em;
+    box-shadow: 0 0 0 1px currentColor;
+  }
+
   strong { font-weight: 780; letter-spacing: -.04em; }
-  nav span { font-size: .95em; }
+  nav span { font-size: .92em; }
   nav svg { width: .85em; transition: transform .18s; }
   nav a:is(:hover, :focus-visible) svg { transform: translateX(20%); }
   nav a:is(:hover, :focus-visible) strong { text-decoration: underline; }
 
-  footer > a, summary { display: flex; align-items: center; min-height: 44px; font-weight: 680; }
-  footer > a { float: left; margin-right: 1.35em; }
-  summary { width: max-content; margin-left: auto; cursor: pointer; gap: .5em; }
-  summary::-webkit-details-marker { display: none; }
-  summary span::after { content: '+'; font-size: 1.25em; line-height: 1; }
-  details[open] summary span::after { content: '−'; }
-  summary:hover { text-decoration: underline; text-underline-offset: .17em; }
-  details p { margin: .85em 0 0; text-wrap: pretty; }
+  details:is([open], :hover, :has(:focus-visible)) summary { animation: echo .25s ease-out; }
+  details:is([open], :hover, :has(:focus-visible)) :is(nav a, p, .contact) {
+    animation: arrive .18s ease-out calc(var(--i, 0) * 12ms) backwards;
+  }
+  @keyframes echo {
+    35% { text-shadow: -.13em 0 #ff237d, -.26em 0 #00fada; }
+  }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateX(-.8em); }
+  }
 
   @media (max-width: 45rem), (max-width: 54rem) and (orientation: portrait) {
     main {
@@ -114,10 +183,10 @@ import { projects } from '../projects';
     }
 
     main, main:has(:checked) { transition-delay: .46s; }
-    .profile { margin-inline: 7vw; max-width: 24em; }
+    .profile { margin-inline: 7vw; max-width: 24em; top: auto; }
     h1 { font-size: 2em; }
     .intro { font-size: 1.1em; }
-    nav { margin-block: 1.25em .8em; }
+    .channels { margin-top: 1.2em; }
 
     @media (min-width: 40rem) {
       .profile {
@@ -128,11 +197,7 @@ import { projects } from '../projects';
       }
 
       h1 { align-self: end; }
-      .intro { text-wrap: balance; }
-      nav { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
-      footer { display: flex; flex-wrap: wrap; align-self: start; }
-      details { width: 100%; }
-      summary { margin-left: 0; }
+      .channels { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
     }
   }
 
@@ -140,16 +205,11 @@ import { projects } from '../projects';
     main { padding-block: 1rem; }
     h1 { font-size: 1.8em; }
     .intro { font-size: 1em; }
-    nav { margin-block: .75em; }
+    .channels { margin-block: .75em; }
   }
 
   @media (max-width: 23rem) {
-    nav a { grid-template-columns: 4.9em 1fr auto; }
-    nav span { font-size: .85em; }
-    footer > a { margin-right: .9em; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    main, main::before, nav svg { transition: none; }
+    nav a { grid-template-columns: 1.15em 4.7em 1fr auto; }
+    nav span { font-size: .82em; }
   }
 </style>

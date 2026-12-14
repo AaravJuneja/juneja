@@ -1,6 +1,7 @@
 export const projects = [
   {
     slug: 'flagfall',
+    paper: '#ff552e',
     name: 'Flagfall',
     description: 'Live chess with Stockfish',
     intro: 'Flagfall lets me follow a live chess game, rewind a few moves and see what Stockfish would have played.',
@@ -11,6 +12,7 @@ export const projects = [
   },
   {
     slug: 'weirdbin',
+    paper: '#40f5cf',
     name: 'Weirdbin',
     description: 'Search the old web',
     intro: 'Search Weirdbin for “penguin” and you’ll find old memes, browser games and a knitting pattern for penguin sweaters.',
@@ -21,6 +23,7 @@ export const projects = [
   },
   {
     slug: 'retrace',
+    paper: '#ff79b7',
     name: 'Retrace',
     description: 'Forgotten Spotify favorites',
     intro: 'Retrace digs through my Spotify history for songs I used to play on repeat and then forgot about.',
@@ -31,6 +34,7 @@ export const projects = [
   },
   {
     slug: 'oplire',
+    paper: '#3e35fb',
     name: 'Oplire',
     description: 'AI protocol bridge',
     intro: 'I contributed to Oplire 3, updating it for OpenCode V2 and building a bridge between the Anthropic and OpenAI APIs.',
@@ -41,6 +45,7 @@ export const projects = [
   },
   {
     slug: 'gnomon',
+    paper: '#ffbf1c',
     name: 'Gnomon',
     description: 'Cloudflare usage tracker',
     intro: 'My projects share one Cloudflare free plan. Gnomon shows me how much of today’s allowance each project has used.',
@@ -51,6 +56,7 @@ export const projects = [
   },
   {
     slug: 'juneja',
+    paper: 'var(--ink)',
     name: 'Juneja',
     description: 'This website',
     intro: 'The cat on this site leaves a trail of color inspired by the Sandevistan in Cyberpunk: Edgerunners.',
