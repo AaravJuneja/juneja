@@ -1,0 +1,155 @@
+---
+const echoes = [
+  ['#ff237d', 611],
+  ['#de14d9', 489],
+  ['#9230ff', 385],
+  ['#3043ff', 296],
+  ['#00aeff', 212],
+  ['#00fada', 137],
+  ['#53ff39', 65],
+] as const;
+---
+
+<label class="afterburn">
+  <input type="checkbox" role="switch" aria-label="Play Afterburn" aria-describedby="description" />
+  <span id="description" hidden>A cat leaves rainbow afterimages as Juneja switches to Aarav and the page inverts.</span>
+  <svg class="poster" viewBox="0 0 1000 625" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <g id="cat">
+        <path d="M496 130C390 132 426 8 322 23C278 29 252 45 225 22C249 68 302 40 336 49C392 63 402 160 487 169Z" />
+        <path d="M544 170L482 221L370 215L313 259Q298 266 293 254L348 190L432 180L486 133Z" />
+        <path d="M694 182Q721 215 774 197L873 161L907 162Q928 165 934 181L900 182L787 231Q737 251 677 223Z" />
+        <path d="M833 144L866 164L851 180L824 182Q808 209 765 204L721 211L622 192Q565 180 517 170L452 181L352 161L263 173Q237 185 228 173L265 148L346 127L425 121Q490 48 611 93L592 84L722 118L681 97L759 117L726 64L786 96L811 93L833 70L837 120L851 125Z" />
+        <path d="M736 116Q677 115 667 168Q655 235 732 239L797 229L912 222L944 232Q958 232 954 220Q951 202 924 198L801 183L745 186Z" />
+      </g>
+      <g id="runner" fill="currentColor">
+        <use href="#cat" />
+        <path fill="var(--eye)" d="M745 80L774 118L776 103ZM794 129L828 130L824 144L814 145ZM636 138L487 115L569 142L524 148L673 177L606 151Z" />
+        <path d="M816 131L821 129L820 143Z" />
+        <path fill="#ff1859" d="M731 115L744 114L722 209L709 205Z" />
+        <path fill="var(--eye)" d="M738 212L699 209L739 200Z" />
+      </g>
+      <g id="trace">
+        <use href="#cat" stroke="#140b32" stroke-opacity=".38" stroke-width="2" />
+        <path d="M404 129L-5 146L357 150ZM457 178L59 201L386 192ZM359 86L105 93L377 99Z" />
+      </g>
+      <g id="pair"><use href="#trace" /><use href="#trace" x="-1700" /></g>
+      <g id="names" transform="translate(93 0) skewX(-10)">
+        <text x="43" y="527" textLength="917" lengthAdjust="spacingAndGlyphs" fill="var(--juneja, currentColor)">JUNEJA</text>
+        <text x="1740" y="527" textLength="868" lengthAdjust="spacingAndGlyphs" fill="var(--aarav, currentColor)">AARAV</text>
+      </g>
+    </defs>
+    <g transform="translate(0 98) scale(1 .92) skewY(-8)">
+      {echoes.map(([color, gap], i) => (
+        <use class="echo" href="#pair" fill={color} style={`--i:${echoes.length - i}; --gap:${gap}px`} />
+      ))}
+      <g class="echo">
+        <use href="#runner" class="noon" /><use href="#runner" class="dusk" x="-1700" />
+      </g>
+      <g class="trails">
+        {echoes.map(([color], i) => (
+          <use class="type" href="#names" color={color} style={`--i:${echoes.length - i}`} />
+        ))}
+      </g>
+      <use class="type front" href="#names" />
+    </g>
+  </svg>
+  <span class="cue" aria-hidden="true">
+    <svg viewBox="0 0 28 16" fill="currentColor">
+      <path d="M3 0 14 8 0 16ZM16 0 27 8 13 16Z" />
+    </svg>
+    <span>Play Afterburn</span>
+  </span>
+</label>
+
+<style>
+  @font-face {
+    font-family: Archivo;
+    src: url('/fonts/archivo.woff2') format('woff2');
+    font-display: swap;
+  }
+
+  @property --sprint {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .afterburn {
+    display: block;
+    position: relative;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.5;
+    max-height: 85svh;
+    overflow: hidden;
+  }
+
+  text { font: 363px Archivo, sans-serif; letter-spacing: -.012em; }
+  .noon { color: var(--ink); --eye: var(--acid); }
+  .dusk { color: var(--acid); --eye: var(--ink); }
+
+  .echo {
+    --i: 0;
+    --gap: 0px;
+    transform: translate(calc(var(--run, 0px) - var(--gap)), calc(-19px * var(--i)));
+    transition: transform .89s cubic-bezier(.78, 0, .15, 1) calc(.029s * var(--i));
+  }
+
+  .type { transition: transform .91s cubic-bezier(.85, 0, .14, 1) calc(.04s + .025s * var(--i, 0)); }
+  .trails {
+    opacity: min(var(--sprint) * 8, (1 - var(--sprint)) * 8);
+    transition: --sprint 1.125s linear;
+  }
+  .front { --juneja: var(--ink); --aarav: var(--acid); }
+  input:checked ~ .poster { --run: 1700px; }
+  input:checked ~ .poster .trails { --sprint: 1; }
+  input:checked ~ .poster .type { transform: translateX(-1700px); }
+
+  .cue {
+    position: absolute;
+    bottom: 6%;
+    right: 4%;
+    display: flex;
+    align-items: center;
+    gap: .55em;
+    height: 1.5em;
+    font-size: .94em;
+    font-weight: 760;
+    letter-spacing: -.04em;
+    transform: rotate(-8deg);
+  }
+
+  .cue svg { width: 1.5em; }
+  input:checked ~ .cue svg { transform: rotate(180deg); }
+  input:focus-visible ~ .cue { outline: 2px solid; outline-offset: 4px; }
+
+  @media (hover: hover) {
+    .afterburn:hover .cue span { text-decoration: underline; text-underline-offset: .2em; }
+  }
+
+  @media (max-width: 45rem), (max-width: 54rem) and (orientation: portrait) {
+    .poster { aspect-ratio: 1.3; }
+    .cue { right: 6%; bottom: 3%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .echo, .type, .trails { transition: none; }
+  }
+</style>

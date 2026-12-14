@@ -1,0 +1,183 @@
+---
+import Afterburn from '../components/Afterburn.astro';
+
+const projects = [
+  { name: 'Flagfall', description: 'Live chess with Stockfish', href: 'https://chess.squeakyfiddlepro.me/' },
+  { name: 'Weirdbin', description: 'Search the old web', href: 'https://weirdbin.squeakyfiddlepro.me/' },
+  { name: 'Retrace', description: 'Forgotten Spotify favorites', href: 'https://retrace.squeakyfiddlepro.me/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="I’m Aarav Juneja, a student building small things for the web. Try Flagfall, Weirdbin and Retrace." />
+    <title>Aarav Juneja</title>
+    <link rel="icon" href="/cat.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <main>
+      <Afterburn />
+      <div class="profile">
+        <h1>Aarav Juneja</h1>
+        <p class="intro">I’m a student building small tools for the web.</p>
+        <nav aria-label="Projects">
+          {projects.map(({ name, description, href }) => (
+            <a href={href}>
+              <strong>{name}</strong>
+              <span>{description}</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </a>
+          ))}
+        </nav>
+        <footer>
+          <a href="https://github.com/AaravJuneja">GitHub</a>
+          <a href="mailto:aarav.juneja2044@gmail.com">Email</a>
+          <details>
+            <summary>CTFs &amp; events <span aria-hidden="true"></span></summary>
+            <p>
+              In 2025, my team Syndication ranked 12th in India on CTFtime. After I joined 0bscuri7y in 2026,
+              we had about ten top-10 finishes.
+              <a href="https://docs.google.com/document/d/1EWPBp5jAFdAaeyJDXRXQryzdSLJNYiPD7Z_OqGqSItA/edit">See the full CTF results</a>.
+            </p>
+          </details>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  @font-face {
+    font-family: 'DM Sans';
+    src: url('/fonts/dm.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+  }
+
+  body {
+    --acid: #f6ff00;
+    --ink: #120c20;
+    margin: 0;
+    background: var(--acid);
+    color: var(--ink);
+    font: 480 clamp(1rem, 1.24vw, 1.5rem)/1.45 'DM Sans', Arial, sans-serif;
+    letter-spacing: -.025em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) 20em;
+    gap: 4vw;
+    padding: 3vw 6vw 3vw 0;
+    transition: color 0s .38s;
+  }
+
+  main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ink);
+    clip-path: polygon(-22% 0, 0 0, -22% 100%, -22% 100%);
+    transition: clip-path .4s ease-in-out .26s;
+  }
+
+  main:has(:checked) { color: var(--acid); transition-delay: .54s; }
+  main:has(:checked)::before { clip-path: polygon(0 0, 122% 0, 100% 100%, 0 100%); }
+
+  ::selection { color: var(--ink); background: #00fada; }
+
+  h1 {
+    margin: 0;
+    font-size: 2.25em;
+    font-weight: 790;
+    letter-spacing: -.072em;
+    line-height: 1;
+  }
+
+  .intro {
+    margin: .7em 0 0;
+    max-width: 29ch;
+    font-size: 1.15em;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: .07em;
+    text-underline-offset: .17em;
+  }
+
+  :is(a, summary):focus-visible { outline: 2px solid; outline-offset: 4px; }
+  a:hover { text-decoration-thickness: .15em; }
+
+  nav { margin-block: 1.9em 1.4em; }
+
+  nav a {
+    display: grid;
+    grid-template-columns: 5.4em 1fr auto;
+    align-items: center;
+    min-height: max(44px, 2.6em);
+    text-decoration: none;
+  }
+
+  strong { font-weight: 780; letter-spacing: -.04em; }
+  nav span { font-size: .95em; }
+  nav svg { width: .85em; transition: transform .18s; }
+  nav a:is(:hover, :focus-visible) svg { transform: translate(15%, -15%); }
+  nav a:is(:hover, :focus-visible) strong { text-decoration: underline; }
+
+  footer > a, summary { display: flex; align-items: center; min-height: 44px; font-weight: 680; }
+  footer > a { float: left; margin-right: 1.35em; }
+  summary { width: max-content; margin-left: auto; cursor: pointer; gap: .5em; }
+  summary::-webkit-details-marker { display: none; }
+  summary span::after { content: '+'; font-size: 1.25em; line-height: 1; }
+  details[open] summary span::after { content: '−'; }
+  summary:hover { text-decoration: underline; text-underline-offset: .17em; }
+  details p { margin: .85em 0 0; text-wrap: pretty; }
+
+  @media (max-width: 45rem), (max-width: 54rem) and (orientation: portrait) {
+    main {
+      grid-template-columns: 100%;
+      align-content: center;
+      gap: clamp(1.3rem, 6vw, 3rem);
+      padding: 7vw 0 5vw;
+    }
+
+    main, main:has(:checked) { transition-delay: .46s; }
+    .profile { margin-inline: 7vw; max-width: 24em; }
+    h1 { font-size: 2em; }
+    .intro { font-size: 1.1em; }
+    nav { margin-block: 1.25em .8em; }
+  }
+
+  @media (min-width: 45rem) and (max-height: 30rem) {
+    main { padding-block: 1rem; }
+    h1 { font-size: 1.8em; }
+    .intro { font-size: 1em; }
+    nav { margin-block: .75em; }
+  }
+
+  @media (max-width: 23rem) {
+    nav a { grid-template-columns: 4.9em 1fr auto; }
+    nav span { font-size: .85em; }
+    footer > a { margin-right: .9em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    main, main::before, nav svg { transition: none; }
+  }
+</style>
