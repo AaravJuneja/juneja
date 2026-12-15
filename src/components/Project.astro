@@ -45,6 +45,7 @@ const Poster = {
           {project.action}
           <svg viewBox="0 0 16 16"><path d="M2 14 14 2M3 2h11v11" /></svg>
         </a>
+        {'secondaryAction' in project && <a href={project.secondaryAction.href}>{project.secondaryAction.label}</a>}
         <a href={project.source}>Source code</a>
       </div>
     </div>

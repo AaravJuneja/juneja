@@ -1,6 +1,7 @@
 <svg viewBox="0 0 1000 690" fill="var(--ink)" preserveAspectRatio="xMinYMid meet">
   <defs>
     <path id="shine" d="M0-67Q6-4 54 0Q6 4 0 67Q-6 4-54 0Q-6-4 0-67" />
+    <path id="track-arc" d="M-93 0A93 93 0 0 1 93 0" />
     <g id="pressing">
       <circle r="247" stroke="var(--ink)" stroke-width="5" />
       <g fill="none" stroke="var(--ink)" stroke-width="2.5">
@@ -32,11 +33,14 @@
         <g fill="none" stroke="#7861da" stroke-width="2">
           {[149, 158, 163, 187, 209, 214, 220, 235].map(r => <circle r={r} />)}
         </g>
-        <circle r="116" fill="#ff5624" />
-        <path d="M-116 0A116 116 0 0 1 116 0Z" fill="#fff389" />
-        <path d="M-106 0A106 106 0 0 0 106 0Z" fill="#ff2b63" />
-        <path d="M-88 0L-14-49V49ZM12 0L86-49V49Z" />
-        <circle r="9" fill="var(--paper)" />
+        <a class="track" href="https://open.spotify.com/track/3MjUtNVVq3C8Fn0MP3zhXa">
+          <circle r="116" fill="#ff5624" />
+          <path class="track-label" d="M-116 0A116 116 0 0 1 116 0Z" fill="#fff389" />
+          <path d="M-106 0A106 106 0 0 0 106 0Z" fill="#ff2b63" />
+          <path d="M-74 0L-12-41V41ZM12 0L74-41V41Z" />
+          <circle r="9" fill="var(--paper)" />
+          <text text-anchor="middle"><textPath href="#track-arc" startOffset="48.5%">...Baby One More Time</textPath></text>
+        </a>
       </g>
     </g>
     <use href="#shine" x="437" y="156" fill="#fffed7" />
@@ -53,6 +57,10 @@
 </svg>
 
 <style>
+  .track { text-decoration: none; }
+  .track text { font-size: 20px; font-weight: 800; letter-spacing: .06em; }
+  .track-label { transition: fill .15s ease-out; }
+  .track:is(:hover, :focus-visible) .track-label { fill: #fffed7; }
   .record { animation: fan .7s cubic-bezier(.2,.77,.16,1); }
   .vinyl { animation: rewind .8s cubic-bezier(.14,.7,.26,1); }
   .name { animation: pull .62s cubic-bezier(.14,.7,.26,1); }
