@@ -60,7 +60,7 @@ export const projects = [
     name: 'Juneja',
     description: 'This website',
     intro: 'The cat on this site leaves a trail of color inspired by the Sandevistan in Cyberpunk: Edgerunners.',
-    detail: 'Each afterimage is a copy of the same SVG. A checkbox sets the cat running and swaps my first and last names, all in CSS.',
+    detail: 'Each afterimage is a copy of the same SVG. CSS swaps my first and last names. In 3D mode, Three.js takes you through the cat’s lightning bolt.',
     href: 'https://github.com/AaravJuneja/juneja/blob/main/src/components/Afterburn.astro',
     source: 'https://github.com/AaravJuneja/juneja',
     action: 'See the animation code',

@@ -8,7 +8,18 @@ const echoes = [
   ['#00fada', 137],
   ['#53ff39', 65],
 ] as const;
+const bolt = 'M636 138L487 115L569 142L524 148L673 177L606 151Z';
+const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
 ---
+
+<div class="mode" role="radiogroup" aria-label="Afterburn animation" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+    <path d="m3.3 7 8.7 5 8.7-5M12 22V12" />
+  </svg>
+  <label><input type="radio" name="dimension" value="2D" checked /><span>2D</span></label>
+  <label><input type="radio" name="dimension" value="3D" /><span>3D</span></label>
+</div>
 
 <label class="afterburn">
   <input type="checkbox" role="switch" aria-label="Play Afterburn" aria-describedby="description" />
@@ -24,35 +35,45 @@ const echoes = [
       </g>
       <g id="runner" fill="currentColor">
         <use href="#cat" />
-        <path fill="var(--eye)" d="M745 80L774 118L776 103ZM794 129L828 130L824 144L814 145ZM636 138L487 115L569 142L524 148L673 177L606 151Z" />
+        <path fill="var(--eye)" d={`M745 80L774 118L776 103ZM794 129L828 130L824 144L814 145Z${bolt}`} />
         <path d="M816 131L821 129L820 143Z" />
         <path fill="#ff1859" d="M731 115L744 114L722 209L709 205Z" />
         <path fill="var(--eye)" d="M738 212L699 209L739 200Z" />
       </g>
       <g id="trace">
-        <use href="#cat" stroke="#140b32" stroke-opacity=".38" stroke-width="2" />
+        <use href="#cat" stroke="#140b32" stroke-opacity="var(--outline, .38)" stroke-width="2" />
         <path d="M404 129L-5 146L357 150ZM457 178L59 201L386 192ZM359 86L105 93L377 99Z" />
       </g>
-      <g id="pair"><use href="#trace" /><use href="#trace" x="-1700" /></g>
+      <clipPath id="aperture">
+        <path clip-rule="evenodd" d={`M-1000 -1000H2000V1500H-1000Z${bolt}`} />
+      </clipPath>
+      <clipPath id="side-cut"><path d="M0 -2000H1370L630 2000H0Z" /></clipPath>
+      <clipPath id="lower-cut"><path d="M0 -2000H1000V510H0Z" /></clipPath>
       <g id="names" transform="translate(93 0) skewX(-10)">
         <text x="43" y="527" textLength="917" lengthAdjust="spacingAndGlyphs" fill="var(--juneja, currentColor)">JUNEJA</text>
         <text x="1740" y="527" textLength="868" lengthAdjust="spacingAndGlyphs" fill="var(--aarav, currentColor)">AARAV</text>
       </g>
     </defs>
-    <g transform="translate(0 98) scale(1 .92) skewY(-8)">
-      {echoes.map(([color, gap], i) => (
-        <use class="echo" href="#pair" fill={color} style={`--i:${echoes.length - i}; --gap:${gap}px`} />
+    <g class="sky" transform={incline}>
+      {['dusk', 'noon'].map((phase) => (
+        <g class={phase}>
+          {echoes.map(([color, gap], i) => (
+            <use class="echo" href="#trace" fill={color} style={`--i:${echoes.length - i}; --gap:${gap}px`} />
+          ))}
+          <use class="echo" href="#runner" />
+        </g>
       ))}
-      <g class="echo">
-        <use href="#runner" class="noon" /><use href="#runner" class="dusk" x="-1700" />
-      </g>
-      <g class="trails">
-        {echoes.map(([color], i) => (
-          <use class="type" href="#names" color={color} style={`--i:${echoes.length - i}`} />
-        ))}
-      </g>
-      <use class="type front" href="#names" />
     </g>
+    <svg width="1000" height="625" overflow="hidden">
+      <g transform={incline}>
+        <g class="trails">
+          {echoes.map(([color], i) => (
+            <use class="type" href="#names" color={color} style={`--i:${echoes.length - i}`} />
+          ))}
+        </g>
+        <use class="type front" href="#names" />
+      </g>
+    </svg>
   </svg>
   <span class="cue" aria-hidden="true">
     <svg viewBox="0 0 28 16" fill="currentColor">
@@ -62,12 +83,66 @@ const echoes = [
   </span>
 </label>
 
+<script>
+  const mode = document.querySelector<HTMLElement>('.mode')!;
+  const depth = mode.querySelector<HTMLInputElement>('[value="3D"]')!;
+  const poster = document.querySelector<SVGSVGElement>('.afterburn .poster')!;
+  const toggle = document.querySelector<HTMLInputElement>('.afterburn input')!;
+  let flight: typeof import('../afterburn') | undefined;
+  let queued = false;
+
+  mode.hidden = false;
+  async function prepare() {
+    try {
+      flight = await import('../afterburn');
+    } catch {
+      mode.querySelector<HTMLInputElement>('[value="2D"]')!.checked = true;
+      depth.disabled = true;
+    }
+    if (queued) toggle.click();
+  }
+
+  depth.addEventListener('change', prepare, { once: true });
+  if (depth.checked) prepare();
+  toggle.addEventListener('click', (event) => {
+    if (depth.checked && !flight) {
+      event.preventDefault();
+      queued = !queued;
+    }
+  });
+  toggle.addEventListener('change', () => {
+    queued = false;
+    if (depth.checked || poster.classList.contains('flying')) flight?.play(poster, toggle.checked);
+  });
+</script>
+
 <style>
   @property --sprint {
     syntax: '<number>';
     inherits: false;
     initial-value: 0;
   }
+
+  .mode:not([hidden]) {
+    position: absolute;
+    z-index: 1;
+    top: clamp(.5rem, 3vw, 3rem);
+    right: 6vw;
+    display: flex;
+    align-items: center;
+    font-size: max(.875rem, .94em);
+    font-weight: 760;
+    letter-spacing: -.04em;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mode svg { width: 1.2em; }
+  .mode label { position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+  .mode label + label::before { content: '/'; position: absolute; left: 0; transform: translateX(-50%); }
+  .mode span { opacity: .6; pointer-events: none; }
+  .mode :checked + span, .mode label:hover span { opacity: 1; }
+  .mode :checked + span { text-decoration: underline 2px; text-underline-offset: .24em; }
+  .mode :focus-visible + span { outline: 2px solid; outline-offset: 4px; }
+  .mode :disabled + span { opacity: .3; }
 
   .afterburn {
     display: block;
@@ -97,14 +172,19 @@ const echoes = [
 
   text { font: 363px Archivo, sans-serif; letter-spacing: -.012em; }
   .noon { color: var(--ink); --eye: var(--acid); }
-  .dusk { color: var(--acid); --eye: var(--ink); }
+  .dusk { color: var(--acid); --eye: var(--ink); --offset: -1700px; }
 
   .echo {
     --i: 0;
     --gap: 0px;
-    transform: translate(calc(var(--run, 0px) - var(--gap)), calc(-19px * var(--i)));
+    transform: translate(calc(var(--run, 0px) + var(--offset, 0px) - var(--gap)), calc(-19px * var(--i)));
     transition: transform .89s cubic-bezier(.78, 0, .15, 1) calc(.029s * var(--i));
   }
+  .depth .echo { transition: none; }
+  .flying { overflow: visible; pointer-events: none; }
+  .flying .sky { clip-path: url(#side-cut); }
+  .flying .noon { --outline: 0; }
+  .flying .noon .echo { clip-path: url(#aperture); }
 
   .type { transition: transform .91s cubic-bezier(.85, 0, .14, 1) calc(.04s + .025s * var(--i, 0)); }
   .trails {
@@ -139,7 +219,9 @@ const echoes = [
   }
 
   @media (max-width: 45rem), (max-width: 54rem) and (orientation: portrait) {
+    .mode:not([hidden]) { top: .35rem; right: calc(7vw - 10px); }
     .poster { aspect-ratio: 1.3; }
+    .flying .sky { clip-path: url(#lower-cut); }
     .cue { right: 6%; bottom: 3%; }
   }
 </style>
