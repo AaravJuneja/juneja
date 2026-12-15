@@ -12,19 +12,18 @@ const bolt = 'M636 138L487 115L569 142L524 148L673 177L606 151Z';
 const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
 ---
 
-<button class="mode" type="button" aria-pressed="false" title="Switch to 3D" hidden>
+<button class="mode" type="button" title="Switch to 3D" hidden>
   switch dimension
 </button>
 
 <label class="afterburn">
-  <input type="checkbox" role="switch" aria-label="Play Afterburn" aria-describedby="description" />
-  <span id="description" hidden>A cat leaves rainbow afterimages as Juneja switches to Aarav and the page inverts.</span>
-  <svg class="poster" viewBox="0 0 1000 625" preserveAspectRatio="none" aria-hidden="true">
+  <input type="checkbox" />
+  <svg class="poster" viewBox="0 0 1000 625" preserveAspectRatio="none">
     <defs>
       <g id="cat">
         <path d="M496 130C390 132 426 8 322 23C278 29 252 45 225 22C249 68 302 40 336 49C392 63 402 160 487 169Z" />
         <path d="M544 170L482 221L370 215L313 259Q298 266 293 254L348 190L432 180L486 133Z" />
-        <path d="M694 182Q721 215 774 197L873 161L907 162Q928 165 934 181L900 182L787 231Q737 251 677 223Z" />
+        <path d="M694 182Q721 215 774 197L873 161L907 162Q928 165 934 181L900 182L787 231Q745 248 696 230Z" />
         <path d="M833 144L866 164L851 180L824 182Q808 209 765 204L721 211L622 192Q565 180 517 170L452 181L352 161L263 173Q237 185 228 173L265 148L346 127L425 121Q490 48 611 93L592 84L722 118L681 97L759 117L726 64L786 96L811 93L833 70L837 120L851 125Z" />
         <path d="M736 116Q677 115 667 168Q655 235 732 239L797 229L912 222L944 232Q958 232 954 220Q951 202 924 198L801 183L745 186Z" />
       </g>
@@ -32,7 +31,7 @@ const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
         <use href="#cat" />
         <path fill="var(--eye)" d={`M745 80L774 118L776 103ZM794 129L828 130L824 144L814 145Z${bolt}`} />
         <path d="M816 131L821 129L820 143Z" />
-        <path fill="#ff1859" d="M731 115L744 114L722 209L709 205Z" />
+        <path fill="#ff1859" d="M731 115L744 114L722 209L708 209Z" />
         <path fill="var(--eye)" d="M738 212L699 209L739 200Z" />
       </g>
       <g id="trace">
@@ -70,7 +69,7 @@ const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
       </g>
     </svg>
   </svg>
-  <span class="cue" aria-hidden="true">
+  <span class="cue">
     <svg viewBox="0 0 28 16" fill="currentColor">
       <path d="M3 0 14 8 0 16ZM16 0 27 8 13 16Z" />
     </svg>
@@ -83,33 +82,33 @@ const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
   const poster = document.querySelector<SVGSVGElement>('.afterburn .poster')!;
   const toggle = document.querySelector<HTMLInputElement>('.afterburn input')!;
   let flight: typeof import('../afterburn') | undefined;
+  let depth = false;
   let queued = false;
 
   mode.hidden = false;
   mode.addEventListener('click', async () => {
-    const depth = mode.ariaPressed !== 'true';
-    mode.ariaPressed = String(depth);
+    depth = !depth;
     mode.title = depth ? 'Switch to 2D' : 'Switch to 3D';
     if (!depth || flight) return;
 
     try {
       flight = await import('../afterburn');
     } catch {
-      mode.ariaPressed = 'false';
+      depth = false;
       mode.hidden = true;
     }
     if (queued) toggle.click();
   });
 
   toggle.addEventListener('click', (event) => {
-    if (mode.ariaPressed === 'true' && !flight) {
+    if (depth && !flight) {
       event.preventDefault();
       queued = !queued;
     }
   });
   toggle.addEventListener('change', () => {
     queued = false;
-    if (mode.ariaPressed === 'true' || poster.classList.contains('flying')) flight?.play(poster, toggle.checked);
+    if (depth || poster.classList.contains('flying')) flight?.play(poster, toggle.checked);
   });
 </script>
 
@@ -123,17 +122,17 @@ const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
   .mode:not([hidden]) {
     position: absolute;
     z-index: 1;
-    top: max(1.1rem, env(safe-area-inset-top));
-    right: max(1.4rem, env(safe-area-inset-right));
+    top: max(1.05em, env(safe-area-inset-top));
+    right: max(1.35em, env(safe-area-inset-right));
     padding: 0;
     border: 0;
     background: none;
     color: inherit;
     cursor: pointer;
     font: inherit;
-    font-size: 1.2rem;
+    font-size: .94em;
     line-height: 1.5rem;
-    font-weight: 680;
+    font-weight: 760;
     letter-spacing: -.04em;
     -webkit-tap-highlight-color: transparent;
   }
