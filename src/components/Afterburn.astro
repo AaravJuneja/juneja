@@ -12,8 +12,13 @@ const bolt = 'M636 138L487 115L569 142L524 148L673 177L606 151Z';
 const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
 ---
 
-<button class="mode" type="button" title="Switch to 3D" hidden>
-  switch dimension
+<button class="mode" type="button" title="Switch to 3D" data-state="2d" hidden>
+  <span class="mode-2d"><b>2D</b> <span class="mode-dot">·</span> <span class="mode-action">switch to 3D</span></span>
+  <span class="mode-3d"><b>3D</b> <span class="mode-dot">·</span> <span class="mode-action">switch to 2D</span></span>
+  <span class="mode-loading">
+    <b>Loading 3D…<span class="mode-sweep"></span></b> <span class="mode-dot">·</span> <span class="mode-action">cancel</span>
+  </span>
+  <span class="mode-failed"><b>3D failed</b> <span class="mode-dot">·</span> <span class="mode-action">retry</span></span>
 </button>
 
 <label class="afterburn">
@@ -83,19 +88,45 @@ const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
   const toggle = document.querySelector<HTMLInputElement>('.afterburn input')!;
   let flight: typeof import('../afterburn') | undefined;
   let depth = false;
+  let importing = false;
+  let loadingTimer: number | undefined;
   let queued = false;
+
+  function showMode(state: '2d' | '3d' | 'pending' | 'loading' | 'failed') {
+    mode.dataset.state = state;
+    mode.title = depth ? 'Switch to 2D' : 'Switch to 3D';
+  }
 
   mode.hidden = false;
   mode.addEventListener('click', async () => {
     depth = !depth;
-    mode.title = depth ? 'Switch to 2D' : 'Switch to 3D';
-    if (!depth || flight) return;
+    if (!depth) {
+      clearTimeout(loadingTimer);
+      showMode('2d');
+      if (queued) toggle.click();
+      return;
+    }
+    if (flight) {
+      showMode('3d');
+      return;
+    }
 
+    showMode('pending');
+    loadingTimer = window.setTimeout(() => showMode('loading'), 250);
+    if (importing) return;
+
+    importing = true;
     try {
       flight = await import('../afterburn');
+      if (depth) showMode('3d');
     } catch {
-      depth = false;
-      mode.hidden = true;
+      if (depth) {
+        depth = false;
+        showMode('failed');
+      }
+    } finally {
+      importing = false;
+      clearTimeout(loadingTimer);
     }
     if (queued) toggle.click();
   });
@@ -104,6 +135,8 @@ const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
     if (depth && !flight) {
       event.preventDefault();
       queued = !queued;
+      clearTimeout(loadingTimer);
+      showMode('loading');
     }
   });
   toggle.addEventListener('change', () => {
@@ -124,6 +157,8 @@ const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
     z-index: 1;
     top: max(1.05em, env(safe-area-inset-top));
     right: max(1.35em, env(safe-area-inset-right));
+    display: grid;
+    justify-items: end;
     padding: 0;
     border: 0;
     background: none;
@@ -133,11 +168,42 @@ const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
     font-size: .94em;
     line-height: 1.5rem;
     font-weight: 760;
+    font-variant-numeric: tabular-nums;
     letter-spacing: -.04em;
     -webkit-tap-highlight-color: transparent;
   }
   .mode::after { content: ''; position: absolute; inset: -14px -10px; }
   .mode:focus-visible { outline: 2px solid; }
+  .mode > span { grid-area: 1 / 1; visibility: hidden; white-space: nowrap; font-weight: 680; }
+  .mode:is([data-state='2d'], [data-state='pending']) .mode-2d,
+  .mode[data-state='3d'] .mode-3d,
+  .mode[data-state='loading'] .mode-loading,
+  .mode[data-state='failed'] .mode-failed { visibility: visible; }
+
+  .mode:is(:active, [data-state='pending']) > span { opacity: .72; }
+  .mode b { font-weight: 800; }
+  .mode-dot { padding-inline: .12em; }
+  .mode-loading b { display: inline-block; position: relative; }
+  .mode-sweep {
+    position: absolute;
+    inset: calc(50% + .65em) 0 auto;
+    height: 2px;
+    overflow: hidden;
+  }
+
+  .mode:is([data-state='pending'], [data-state='loading']) .mode-sweep::before {
+    content: '';
+    display: block;
+    width: 35%;
+    height: 100%;
+    background: currentColor;
+    animation: load-3d .85s linear 1s infinite backwards;
+  }
+
+  @keyframes load-3d {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+  }
 
   @media (min-width: 64rem) {
     .mode:not([hidden]) { position: fixed; }
@@ -214,7 +280,7 @@ const incline = 'translate(0 98) scale(1 .92) skewY(-8)';
   input:focus-visible ~ .cue { outline: 2px solid; outline-offset: 4px; }
 
   @media (hover: hover) {
-    .mode:hover, .afterburn:hover .cue span { text-decoration: underline; text-underline-offset: .2em; }
+    .mode:hover .mode-action, .afterburn:hover .cue span { text-decoration: underline; text-underline-offset: .2em; }
   }
 
   @media (max-width: 45rem), (max-width: 54rem) and (orientation: portrait) {
