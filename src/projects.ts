@@ -35,7 +35,7 @@ export const projects = [
   },
   {
     slug: 'oplire',
-    paper: '#3e35fb',
+    paper: '#8196ff',
     name: 'Oplire',
     description: 'AI protocol bridge',
     intro: 'I contributed to Oplire 3, updating it for OpenCode V2 and building a bridge between the Anthropic and OpenAI APIs.',
