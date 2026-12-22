@@ -5,8 +5,8 @@ import Weirdbin from './Weirdbin.astro';
 import Retrace from './Retrace.astro';
 import Oplire from './Oplire.astro';
 import Tear from './Tear.astro';
+import KickoffCup from './KickoffCup.astro';
 import Gnomon from './Gnomon.astro';
-import Juneja from './Juneja.astro';
 
 interface Props {
   project: (typeof projects)[number];
@@ -19,12 +19,12 @@ const Poster = {
   retrace: Retrace,
   oplire: Oplire,
   tear: Tear,
+  'kickoff-cup': KickoffCup,
   gnomon: Gnomon,
-  juneja: Juneja,
 }[project.slug];
 ---
 
-<div class:list={['project', project.slug]} style={{ '--paper': project.paper }}>
+<div class:list={['project', project.slug]}>
   <header>
     <a class="home" href="/">
       <svg viewBox="0 0 26 18"><path d="M25 9H2m8-8L2 9l8 8" /></svg>
@@ -55,13 +55,10 @@ const Poster = {
 </div>
 
 <style>
-  .juneja { color: var(--acid); }
-
   .project {
     box-sizing: border-box;
     min-height: 100vh;
     min-height: 100svh;
-    background: var(--paper);
     display: grid;
     grid-template-rows: auto 1fr;
     padding-block: clamp(.75rem, 2vw, 2rem) 6vw;
@@ -75,7 +72,7 @@ const Poster = {
   .home { min-width: 44px; font-size: 1.2em; letter-spacing: -.06em; font-weight: 770; }
   .home svg { width: 1.3em; }
   .home .full { display: none; }
-  header a { text-decoration: none; }
+  header a { text-decoration: none; white-space: nowrap; }
   header a:is(:hover, .current) { text-decoration: underline .12em; text-underline-offset: .24em; }
   .current { font-weight: 850; }
 
@@ -95,25 +92,27 @@ const Poster = {
   .links a:first-child { font-weight: 800; }
 
   @media (width < 47rem) {
-    header { align-items: center; }
+    header { align-items: center; gap: 5vw; }
     nav {
       display: grid;
-      grid-template-columns: repeat(4, auto);
-      justify-content: space-between;
+      grid-template-columns: repeat(12, 1fr);
       gap: 0;
-      width: min(66vw, 17rem);
+      flex: 1;
+      max-width: 20rem;
       font-size: .95em;
     }
-    nav a { justify-content: center; }
-    nav a:nth-child(2) { grid-column: span 2; }
+    nav a { grid-column: span 4; justify-content: center; }
+    nav a:nth-last-child(-n+3) { grid-column: span 3; }
+    nav a:last-child { grid-column: span 2; }
   }
 
   @media (width < 28rem) {
+    header { margin-inline: 4vw; }
     .home { flex-direction: column; gap: .15em; }
   }
 
   @media (max-width: 23rem) {
-    nav { font-size: .88em; }
+    nav { font-size: min(4.1vw, .9em); }
     .home { font-size: 1em; }
     .links { font-size: .9em; gap: 0 1em; }
   }

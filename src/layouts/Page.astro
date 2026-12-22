@@ -2,10 +2,11 @@
 interface Props {
   title: string;
   description?: string;
+  paper?: string;
   archivo?: boolean;
 }
 
-const { title, description, archivo } = Astro.props;
+const { title, description, paper, archivo } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,7 +20,7 @@ const { title, description, archivo } = Astro.props;
     <link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin />
     {archivo && <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />}
   </head>
-  <body>
+  <body style={{ '--paper': paper }}>
     <slot />
   </body>
 </html>
@@ -44,7 +45,7 @@ const { title, description, archivo } = Astro.props;
     --acid: #f6ff00;
     --ink: #120c20;
     margin: 0;
-    background: var(--acid);
+    background: var(--paper, var(--acid));
     color: var(--ink);
     font: 480 clamp(1rem, 1.24vw, 1.5rem)/1.45 'DM Sans', Arial, sans-serif;
     letter-spacing: -.025em;

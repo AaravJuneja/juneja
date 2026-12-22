@@ -10,6 +10,6 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 ---
 
-<Page title={`${project.name} | Aarav Juneja`} description={project.intro} archivo={project.slug === 'juneja'}>
+<Page title={`${project.name} | Aarav Juneja`} description={project.intro} paper={project.paper}>
   <Project project={project} />
 </Page>

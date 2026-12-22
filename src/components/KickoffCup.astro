@@ -1,0 +1,89 @@
+<svg viewBox="0 0 1000 690" fill="var(--ink)" preserveAspectRatio="xMinYMid meet">
+  <defs>
+    <clipPath id="goal"><path d="M230 139L948 34L876 451L148 503Z" /></clipPath>
+    <clipPath id="ball"><circle r="193" /></clipPath>
+    <g id="panel">
+      <path d="M0-127L55-153L36-204H-36L-55-153Z" />
+      <path d="M0-64V-130M49-154L112-168L132-99" stroke="var(--ink)" stroke-width="7" fill="none" />
+    </g>
+    <path id="k" d="M0 0H43V67L61 0H105L76 81L104 175H58L43 103V175H0Z" />
+    <path id="c" d="M96 70H54V43Q54 32 47 32T40 43V132Q40 143 47 143T54 132V98H96V130Q96 178 47 178Q-2 178-2 130V45Q-2-3 47-3Q96-3 96 45Z" />
+    <path id="f" d="M0 0H80V37H43V71H76V107H43V175H0Z" />
+    <g id="kickoff">
+      <use href="#k" />
+      <path d="M109 0H152V175H109Z" />
+      <use href="#c" x="162" />
+      <use href="#k" x="266" />
+      <path fill-rule="evenodd" d="M374 45Q374-3 424-3T474 45V130Q474 178 424 178T374 130ZM417 43V132Q417 143 424 143T431 132V43Q431 32 424 32T417 43Z" />
+      <use href="#f" x="482" /><use href="#f" x="569" />
+    </g>
+    <g id="cup">
+      <use href="#c" x="684" />
+      <path d="M788 0H831V132Q831 143 838 143T845 132V0H888V130Q888 178 838 178T788 130Z" />
+      <path fill-rule="evenodd" d="M896 0H944Q992 0 992 44V73Q992 117 948 117H939V175H896ZM939 34V84H942Q952 84 952 71V47Q952 34 942 34Z" />
+    </g>
+    <g id="title"><use href="#kickoff" /><use href="#cup" /></g>
+  </defs>
+
+  <g clip-path="url(#goal)">
+    <g class="net" fill="none" stroke="#3c32d6" stroke-width="7">
+      {Array.from({ length: 17 }, (_, i) => (
+        <path transform={`translate(${i * 60} 0)`} d="M-70 22Q200 168 322 520M377 22Q327 337-100 530" />
+      ))}
+    </g>
+  </g>
+  <path d="M139 153L959 18L888 440L849 443L913 64L332 142Z" />
+  <path fill="#fffbd7" d="M260 140L947 31L879 436H860L926 50Z" />
+  <path fill="#5450fb" d="M549 108L923 50L919 57Z" />
+
+  <g class="shot">
+    <path d="M-30 394Q231 42 515 104L435 63Q619 90 738 217L616 412Q397 214 101 438L179 336L-20 466Z" />
+    <path fill="#ff3625" d="M-29 410Q250 59 548 126L495 91Q623 124 719 225L618 391Q387 197 152 389L237 292Z" />
+    <path fill="#ffae00" d="M26 354Q273 106 549 149L431 159L596 200L532 308Q360 243 189 358L295 249Z" />
+    <path fill="#fff500" d="M120 300Q302 164 502 179L380 205L590 214L525 291Q409 240 277 300L354 243Z" />
+    <path fill="#fffbd7" d="M299 233Q411 187 561 215L527 260L395 231L428 220Z" />
+    <path d="M-23 307Q125 160 285 128Q129 190-23 351ZM44 430L293 282L164 374Z" />
+    <path fill="#ff3625" d="M31 231L99 179L156 167ZM185 120L268 81L361 87Z" />
+    <g transform="translate(662 239)">
+      <g clip-path="url(#ball)">
+        <circle r="193" fill="#fffbd7" />
+        <path fill="#888bff" d="M-209 34C-113 208 144 71 101-176L227-91L197 171L-39 243Z" />
+        <path fill="#4934ea" d="M-168 123Q51 224 179-99L220 96L33 238Z" />
+        <g transform="rotate(17)">
+          <g class="spin">
+            <path d="M0-72L69-22L43 59H-43L-69-22Z" />
+            {Array.from({ length: 5 }, (_, i) => <use href="#panel" transform={`rotate(${72 * i})`} />)}
+          </g>
+        </g>
+        <path fill="white" d="M-159-19Q-138-115-49-145Q-118-102-159-19Z" />
+      </g>
+      <circle r="193" fill="none" stroke="var(--ink)" stroke-width="16" />
+    </g>
+  </g>
+
+  <g transform="translate(100 460) skewY(-5) skewX(-12) scale(.86 1)">
+    <g class="name" stroke-linejoin="round">
+      <use href="#title" x="-10" y="17" stroke="var(--ink)" stroke-width="24" />
+      <use href="#title" stroke="var(--ink)" stroke-width="23" />
+      <use href="#kickoff" fill="#fffbd7" />
+      <use href="#cup" fill="#fff500" />
+    </g>
+  </g>
+</svg>
+
+<style>
+  .shot { transform-origin: 662px 239px; animation: bend .66s linear; }
+  .spin { animation: roll .7s ease-out; }
+  .net { transform-origin: 230px 139px; animation: catch .36s .4s ease-out; }
+  .name { animation: strike .32s .38s ease-out; }
+  @keyframes bend {
+    from { transform: translate(-790px, 237px) scale(.28); }
+    25% { transform: translate(-518px, 17px) scale(.5); }
+    45% { transform: translate(-300px, -52px) scale(.7); }
+    60% { transform: translate(-135px, -45px) scale(.87); }
+    75% { transform: translate(30px, 8px) scale(1.04); animation-timing-function: ease-out; }
+  }
+  @keyframes roll { from { transform: rotate(-238deg); } }
+  @keyframes catch { 35% { transform: skewX(9deg) scaleX(1.08); } }
+  @keyframes strike { 30% { transform: translateY(13px); } }
+</style>
