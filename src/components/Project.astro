@@ -68,8 +68,8 @@ const Poster = {
   }
 
   a, .links { display: flex; align-items: center; }
-  header { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; margin-inline: 6vw; }
-  nav { display: contents; font-size: .95em; }
+  header { display: flex; justify-content: space-between; margin-inline: 6vw; }
+  nav { display: flex; gap: min(2.25vw, 2em); }
   a { min-height: 44px; gap: .48em; font-weight: 680; letter-spacing: -.035em; }
   a svg { width: .82em; fill: none; stroke: currentColor; stroke-width: 2.25; }
   .home { min-width: 44px; font-size: 1.2em; letter-spacing: -.06em; font-weight: 770; }
@@ -94,6 +94,24 @@ const Poster = {
   .links { flex-wrap: wrap; gap: 0 1.3em; margin-top: 1.35em; }
   .links a:first-child { font-weight: 800; }
 
+  @media (width < 47rem) {
+    header { align-items: center; }
+    nav {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      justify-content: space-between;
+      gap: 0;
+      width: min(66vw, 17rem);
+      font-size: .95em;
+    }
+    nav a { justify-content: center; }
+    nav a:nth-child(2) { grid-column: span 2; }
+  }
+
+  @media (width < 28rem) {
+    .home { flex-direction: column; gap: .15em; }
+  }
+
   @media (max-width: 23rem) {
     nav { font-size: .88em; }
     .home { font-size: 1em; }
@@ -103,11 +121,6 @@ const Poster = {
   @media (min-width: 32rem) {
     .home .short { display: none; }
     .home .full { display: inline; }
-  }
-
-  @media (min-width: 47rem) {
-    header { display: flex; }
-    nav { display: flex; font-size: 1em; gap: min(2.25vw, 2em); }
   }
 
   @media (min-width: 49rem) and (orientation: landscape), (min-width: 58rem) {
