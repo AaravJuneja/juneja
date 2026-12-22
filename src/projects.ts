@@ -45,6 +45,17 @@ export const projects = [
     action: 'Read my pull request',
   },
   {
+    slug: 'tear',
+    paper: '#a1ff51',
+    name: 'tear',
+    description: 'Finds concurrency bugs',
+    intro: 'I contribute to tear, a testing toolkit that runs real apps through thousands of action orders to find concurrency bugs.',
+    detail: 'When a run fails, tear shrinks it to the shortest steps and replays it exactly. My merged pull requests cut wasted work from startup, replays and shrinking, and fix replays that could drift in Effect and Swift.',
+    href: 'https://github.com/anomalyco/tear/pulls?q=author%3AAaravJuneja+is%3Amerged',
+    source: 'https://github.com/anomalyco/tear',
+    action: 'See my pull requests',
+  },
+  {
     slug: 'gnomon',
     paper: '#ffbf1c',
     name: 'Gnomon',

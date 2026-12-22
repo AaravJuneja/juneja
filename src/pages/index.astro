@@ -94,7 +94,7 @@ import { projects } from '../projects';
   }
 
   .channels {
-    --row: max(46px, 2.75em);
+    --row: clamp(46px, 7svh, 2.75em);
     margin-top: 1.55em;
   }
 
@@ -130,7 +130,7 @@ import { projects } from '../projects';
 
   @media (hover: hover) {
     .channels { height: calc(3 * var(--row)); }
-    .profile { position: relative; top: clamp(-4em, 50svh - 26em, 0px); }
+    .profile { position: relative; top: clamp(9em - 50svh, 50svh - 28em, 0px); }
     .channels:not(:has([open], :focus-visible)) {
       &:has(details:hover) details:not(:hover) summary::before { opacity: 0; }
       details:hover:not(:has(summary:focus)) {
@@ -148,7 +148,7 @@ import { projects } from '../projects';
     display: grid;
     grid-template-columns: 1.35em 5.1em 1fr auto;
     align-items: center;
-    min-height: max(44px, 2.6em);
+    min-height: min(var(--row), max(44px, 2.6em));
     text-decoration: none;
   }
 

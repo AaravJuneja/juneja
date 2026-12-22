@@ -1,0 +1,54 @@
+<svg viewBox="0 0 1000 690" fill="var(--ink)" preserveAspectRatio="xMinYMid meet">
+  <defs>
+    <g id="hound">
+      <path d="M251 124L126 173L-91 172L-65 143L78 140L169 84ZM535 144L773 200Q810 209 804 243L752 225L542 189Z" />
+      <path fill="currentColor" d="M563 170L776 212L785 222L620 191ZM-75 153L98 147L166 118L109 158Z" />
+      <path d="M-96 93L85 84L161 51Q211 22 283 48C390 88 414 55 507 52L648 41L598 6L685 22Q733 5 778 56L861 75L876 84L869 111L846 120L827 137L739 130L618 167L666 177L804 148Q849 140 854 184L805 181L658 220L543 203C467 210 420 137 357 134L298 172L246 163L177 130L73 136L-93 121Z" />
+      <path fill="currentColor" d="M-67 103L90 94L172 59Q214 36 280 60C393 103 411 64 511 65L682 52L645 24L689 35Q732 18 771 66L859 87L844 109L777 100L807 117L832 119L823 126L732 118L601 160L665 189L806 158Q828 153 838 172L830 171L819 162L822 170L803 169L657 206L539 190Q489 198 436 157Q492 178 528 149C450 167 408 120 350 122L293 160L257 154Q222 126 180 119L70 124Z" />
+      <path d="M134 107Q198 56 267 95L212 87Q251 97 317 133L291 141Q214 99 134 107ZM258 66L378 100L343 103L395 114Q311 112 258 66ZM420 125Q459 76 555 82Q498 92 462 123L494 118Q452 154 388 122ZM503 111L610 164L562 155ZM601 81L677 63L651 86L700 79L612 125Z" />
+      <path d="M708 61L768 71L744 91ZM820 74L871 83L865 106L846 111ZM691 55L624 32L556 38L647 54L595 58L673 75ZM720 107L787 105L832 119L769 117Z" />
+      <path fill="#fff8c9" d="M731 73L757 76L744 83ZM851 85L865 89L853 93ZM676 54L612 39L652 41Z" />
+      <path d="M570 47L618 42L663 152L619 165Z" />
+      <path fill="#5332ff" d="M583 56L611 53L651 148L625 157Z" />
+      <path fill="#fff8c9" d="M596 61L609 59L622 90L606 84ZM622 122L632 118L642 142L630 146Z" />
+    </g>
+    <g id="tear" fill-rule="evenodd">
+      <path d="M0 0H41V-49L137-65V0H201V62H137V126Q137 151 166 151H198V211H121Q41 211 41 140V62H0Z" />
+      <path d="M447 124H296Q299 163 332 163Q354 163 362 149H445Q427 216 325 216C249 216 202 174 202 106C202 39 251-5 326-5Q454-5 447 124ZM296 86H358Q357 49 327 49Q298 49 296 86Z" />
+      <path d="M620 0H715V211H620V184Q600 216 551 216C492 216 455 171 455 106C455 40 494-5 553-5Q598-5 620 27ZM586 61C539 61 539 150 586 150C635 150 635 61 586 61Z" />
+      <path d="M729 0H823V42Q841-4 909-4V81Q823 76 823 147V211H729Z" />
+    </g>
+  </defs>
+  <g transform="translate(0 107) skewY(-6.5)">
+    <path d="M-10 17L217 48L-10 51ZM-10 181L304 228L-10 232ZM-10 309L390 292L-10 356Z" fill="#5332ff" />
+    <path d="M-10 67L154 55L106 72ZM-10 244L187 227L154 240Z" />
+    <path d="M926 13H878L898 41V281L882 304H922L906 281V41Z" fill="#ff205a" />
+    <path d="M906 56H945M906 146H945M906 236H945" stroke="#ff205a" stroke-width="6" />
+    <path d="M914 53V280" stroke="#ff205a" stroke-width="16" stroke-dasharray="6 12" />
+    <g class="race">
+      <use href="#hound" y="-16" color="#ff492b" />
+      <use href="#hound" x="54" y="157" color="#fff8c9" />
+    </g>
+    <path class="finish" fill="#ff205a" d="M898 41H906V281H898Z" />
+    <g transform="translate(99 357) skewX(-12) scale(.94 1)">
+      <g class="name" stroke-linejoin="round">
+        <use href="#tear" x="-10" y="17" fill="#5332ff" stroke="var(--paper)" stroke-width="10" paint-order="stroke" />
+        <use href="#tear" stroke="var(--paper)" stroke-width="17" />
+        <use href="#tear" />
+        <path d="M843 126L897 168L843 211ZM900 126L954 168L900 211Z" fill="#ff492b" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .race { animation: sprint .54s 2; }
+  .finish { animation: flash .54s 2; }
+  .name { animation: slide .56s cubic-bezier(.17,.8,.22,1); }
+  @keyframes sprint {
+    from { transform: translateX(-710px); }
+    72% { transform: translateX(0); }
+  }
+  @keyframes flash { 68% { fill: #fff8c9; } }
+  @keyframes slide { from { transform: translateX(410px); } }
+</style>

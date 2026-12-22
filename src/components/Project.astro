@@ -4,6 +4,7 @@ import Flagfall from './Flagfall.astro';
 import Weirdbin from './Weirdbin.astro';
 import Retrace from './Retrace.astro';
 import Oplire from './Oplire.astro';
+import Tear from './Tear.astro';
 import Gnomon from './Gnomon.astro';
 import Juneja from './Juneja.astro';
 
@@ -17,6 +18,7 @@ const Poster = {
   weirdbin: Weirdbin,
   retrace: Retrace,
   oplire: Oplire,
+  tear: Tear,
   gnomon: Gnomon,
   juneja: Juneja,
 }[project.slug];
@@ -65,9 +67,9 @@ const Poster = {
     padding-block: clamp(.75rem, 2vw, 2rem) 6vw;
   }
 
-  header, nav, a, .links { display: flex; align-items: center; }
-  header { justify-content: space-between; margin-inline: 6vw; }
-  nav { display: grid; grid-template-columns: repeat(3, auto); column-gap: 4vw; font-size: .95em; }
+  a, .links { display: flex; align-items: center; }
+  header { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; margin-inline: 6vw; }
+  nav { display: contents; font-size: .95em; }
   a { min-height: 44px; gap: .48em; font-weight: 680; letter-spacing: -.035em; }
   a svg { width: .82em; fill: none; stroke: currentColor; stroke-width: 2.25; }
   .home { min-width: 44px; font-size: 1.2em; letter-spacing: -.06em; font-weight: 770; }
@@ -93,7 +95,7 @@ const Poster = {
   .links a:first-child { font-weight: 800; }
 
   @media (max-width: 23rem) {
-    nav { font-size: .88em; column-gap: 3vw; }
+    nav { font-size: .88em; }
     .home { font-size: 1em; }
     .links { font-size: .9em; gap: 0 1em; }
   }
@@ -104,6 +106,7 @@ const Poster = {
   }
 
   @media (min-width: 47rem) {
+    header { display: flex; }
     nav { display: flex; font-size: 1em; gap: min(2.25vw, 2em); }
   }
 
