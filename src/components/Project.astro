@@ -13,6 +13,11 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const navRows = [
+  ['weirdbin', 'kickoff-cup', 'gnomon'],
+  ['retrace', 'tear', 'oplire', 'flagfall'],
+] satisfies (typeof project.slug)[][];
+const names = Object.fromEntries(projects.map(({ slug, name }) => [slug, name]));
 const Poster = {
   flagfall: Flagfall,
   weirdbin: Weirdbin,
@@ -31,8 +36,12 @@ const Poster = {
       <span class="short">Home</span><span class="full">Aarav Juneja</span>
     </a>
     <nav>
-      {projects.map(({ slug, name }) => (
-        <a href={`/${slug}/`} class:list={{ current: slug === project.slug }}>{name}</a>
+      {navRows.map(row => (
+        <div>
+          {row.map(slug => (
+            <a href={`/${slug}/`} class:list={{ current: slug === project.slug }}>{names[slug]}</a>
+          ))}
+        </div>
       ))}
     </nav>
   </header>
@@ -67,6 +76,7 @@ const Poster = {
   a, .links { display: flex; align-items: center; }
   header { display: flex; justify-content: space-between; margin-inline: 6vw; }
   nav { display: flex; gap: min(2.25vw, 2em); }
+  nav div { display: contents; }
   a { min-height: 44px; gap: .48em; font-weight: 680; letter-spacing: -.035em; }
   a svg { width: .82em; fill: none; stroke: currentColor; stroke-width: 2.25; }
   .home { min-width: 44px; font-size: 1.2em; letter-spacing: -.06em; font-weight: 770; }
@@ -92,18 +102,15 @@ const Poster = {
   .links a:first-child { font-weight: 800; }
 
   @media (width < 47rem) {
-    header { align-items: center; gap: 5vw; }
+    header { align-items: center; gap: 7vw; }
     nav {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
       gap: 0;
       flex: 1;
-      max-width: 20rem;
-      font-size: .95em;
+      max-width: 18em;
+      font-size: min(4.4vw, 1em);
     }
-    nav a { grid-column: span 4; justify-content: center; }
-    nav a:nth-last-child(-n+3) { grid-column: span 3; }
-    nav a:last-child { grid-column: span 2; }
+    nav div { display: flex; justify-content: space-between; }
   }
 
   @media (width < 28rem) {
@@ -112,7 +119,6 @@ const Poster = {
   }
 
   @media (max-width: 23rem) {
-    nav { font-size: min(4.1vw, .9em); }
     .home { font-size: 1em; }
     .links { font-size: .9em; gap: 0 1em; }
   }
