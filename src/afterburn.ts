@@ -1,6 +1,8 @@
-import { MathUtils, PerspectiveCamera, Vector3 } from 'three';
+// Direct source imports, because the bundled 'three' entry nearly doubles this chunk.
+import { PerspectiveCamera } from 'three/src/cameras/PerspectiveCamera.js';
+import { smoothstep } from 'three/src/math/MathUtils.js';
+import { Vector3 } from 'three/src/math/Vector3.js';
 
-const { smoothstep } = MathUtils;
 // A unit distance gives a 1:1 projection in the SVG's coordinate system.
 const camera = new PerspectiveCamera(90, 1, .01, 10);
 const point = new Vector3();

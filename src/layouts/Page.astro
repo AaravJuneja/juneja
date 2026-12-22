@@ -2,9 +2,10 @@
 interface Props {
   title: string;
   description?: string;
+  archivo?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, archivo } = Astro.props;
 ---
 
 <!doctype html>
@@ -15,7 +16,8 @@ const { title, description } = Astro.props;
     {description && <meta name="description" content={description} />}
     <title>{title}</title>
     <link rel="icon" href="/cat.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm.woff2" as="font" type="font/woff2" crossorigin />
+    {archivo && <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />}
   </head>
   <body>
     <slot />
